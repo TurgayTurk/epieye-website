@@ -85,6 +85,8 @@ TEXTE = {
     'Install with <code>adb install</code> from a PC, or with a Wear OS installer app on your phone.',
     'Set the deep-sleep exemption: <code>adb shell dumpsys deviceidle whitelist +io.github.turgayturk.epieye</code>',
     'Install the phone app (optional) and open EpiEye on the watch.'],
+  i_hinweis_h='Android warns you – that is normal',
+  i_hinweis='Apps from outside Google Play trigger a few warnings when you install them on the phone: first you allow your browser to install apps, then Play Protect offers to scan the unknown app, then you confirm “Install”. Afterwards, turn the permission off again: Settings › Apps › your browser › Install unknown apps › off.',
   i_tab=[('Watch','Wear OS 3 or newer (Android 11+). Developed and tested on a Samsung Galaxy Watch Ultra 2.'),
          ('Phone (optional)','Android 11 or newer. Call detection needs Android 13+.'),
          ('Price','Free. No ads, no in-app purchases, no data collection.'),
@@ -151,6 +153,8 @@ TEXTE = {
     'Mit <code>adb install</code> vom PC installieren oder mit einer Installer-App für Wear OS am Handy.',
     'Tiefschlaf-Ausnahme setzen: <code>adb shell dumpsys deviceidle whitelist +io.github.turgayturk.epieye</code>',
     'Handy-App installieren (optional) und EpiEye auf der Uhr öffnen.'],
+  i_hinweis_h='Android warnt – das ist normal',
+  i_hinweis='Apps außerhalb von Google Play lösen beim Installieren am Handy ein paar Hinweise aus: Zuerst erlaubst du deinem Browser, Apps zu installieren, dann bietet Play Protect an, die unbekannte App zu scannen, dann bestätigst du „Installieren“. Danach die Erlaubnis wieder ausschalten: Einstellungen › Apps › dein Browser › Unbekannte Apps installieren › aus.',
   i_tab=[('Uhr','Wear OS 3 oder neuer (Android 11+). Entwickelt und getestet auf der Samsung Galaxy Watch Ultra 2.'),
          ('Handy (optional)','Android 11 oder neuer. Die Anruf-Erkennung braucht Android 13+.'),
          ('Preis','Kostenlos. Keine Werbung, keine In-App-Käufe, keine Datensammlung.'),
@@ -273,7 +277,8 @@ def seite(t):
 <section id="installation"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['i_nr'])}</div><h2>{e(t['i_h2'])}</h2><p>{e(t['i_p'])}</p></div>
   <div class="zwei reveal">
-    <ol class="install">{inst}</ol>
+    <div><ol class="install">{inst}</ol>
+      <div class="install-hinweis"><b>{e(t['i_hinweis_h'])}</b><p>{e(t['i_hinweis'])}</p></div></div>
     <div><table class="tabelle">{tab}</table></div>
   </div>
 </div></section>

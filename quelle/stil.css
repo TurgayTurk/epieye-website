@@ -283,3 +283,8 @@ details[open] summary::after{transform:rotate(180deg)}
 /* Fortschrittsbalken oben */
 .fortschritt{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--p,0));
   background:linear-gradient(90deg,var(--violett),var(--cyan));z-index:30;box-shadow:0 0 10px rgba(160,123,255,.7)}
+
+/* Hinweis zur Installation (Android-Warnungen) */
+.install-hinweis{margin-top:14px;border:1px solid rgba(95,224,214,.35);background:rgba(95,224,214,.06);border-radius:12px;padding:14px 16px}
+.install-hinweis b{color:var(--cyan);font-size:14px}
+.install-hinweis p{margin:4px 0 0;color:var(--leise);font-size:14px}
