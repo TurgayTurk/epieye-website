@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EpiEye – seizure alerts for Wear OS</title>
+<meta name="description" content="EpiEye is a free, open-source app for Wear OS watches that detects the rhythmic jerking of tonic-clonic seizures and falls, and alerts the people you choose with your location.">
+<meta name="theme-color" content="#0a0816">
+<meta property="og:title" content="EpiEye – seizure alerts for Wear OS">
+<meta property="og:description" content="EpiEye is a free, open-source app for Wear OS watches that detects the rhythmic jerking of tonic-clonic seizures and falls, and alerts the people you choose with your location.">
+<meta property="og:image" content="https://epieye.app/assets/logo.png">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="alternate" hreflang="en" href="https://epieye.app/">
+<link rel="alternate" hreflang="de" href="https://epieye.app/de/">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-texte="{&quot;kopieren&quot;: &quot;Copy&quot;, &quot;kopiert&quot;: &quot;Copied ✓&quot;, &quot;markiert&quot;: &quot;Selected – press Ctrl+C&quot;}">
+<div class="fortschritt" aria-hidden="true"></div>
+<header class="kopf"><div class="wrap">
+  <a class="marke" href="#top"><img src="assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
+  <nav class="nav" aria-label="Main"><a href="#funktionen">Features</a><a href="#ablauf">How it works</a><a href="#daten">Your data</a><a href="#sicherheit">Safety</a><a href="#installation">Install</a></nav>
+  <a class="sprache" href="de/" lang="de">DE</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="augenbraue">Open source · Wear OS · Free</div>
+    <h1>Seizure alerts <em>on your wrist.</em></h1>
+    <p class="lead">EpiEye watches for the strong, rhythmic jerking of tonic-clonic seizures and for falls. If you can&#x27;t cancel the countdown, it texts your location to the people you choose and calls them, one after another.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="https://github.com/turgayturk/epieye/releases">Download <small>· coming soon</small></a>
+      <a class="knopf" href="https://github.com/turgayturk/epieye">Source code</a>
+    </div>
+    <p class="hinweis-kurz">⚠ Not a medical device. EpiEye can miss seizures and raise false alarms. It does not replace medical care, supervision or the emergency services.</p>
+  </div>
+  <div class="uhr" aria-hidden="true">
+    <div class="puls"></div><div class="puls b"></div>
+    <div class="ring"></div>
+    <div class="glas"><img src="assets/auge.png" alt=""></div>
+    <span class="etikett e1">STRENGTH · RHYTHM · TIME</span><span class="etikett e2">SMS + LOCATION</span><span class="etikett e3">CALLS IN ORDER</span>
+  </div>
+</div></section>
+
+<section id="monitor"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">Live view</div><h2>Movement, measured every second.</h2><p>EpiEye looks at how strong your wrist moves and how regular the rhythm is. Walking is slow and weak, brushing teeth is fast but short, a seizure is strong, rhythmic and lasts. Only when all three come together does a suspicion turn into an alarm.</p></div>
+  <div class="monitor reveal" data-labels="{&quot;ruhig&quot;: &quot;CALM&quot;, &quot;verdacht&quot;: &quot;SUSPICION&quot;, &quot;alarm&quot;: &quot;ALARM · COUNTDOWN&quot;, &quot;grenze&quot;: &quot;threshold&quot;, &quot;komma&quot;: &quot;.&quot;}">
+    <div class="monitor-kopf">
+      <span class="zustand"><i></i><span>CALM</span></span>
+      <span class="werte"><span>strength <b data-w="staerke">1.5</b></span><span>rhythm <b data-w="hz">–</b> Hz</span></span>
+    </div>
+    <canvas id="signal" role="img" aria-label="Illustration – not real measurements. Thresholds are set per person through calibration."></canvas>
+    <div class="monitor-fuss">Illustration – not real measurements. Thresholds are set per person through calibration.</div>
+  </div>
+</div></section>
+
+<section id="funktionen"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">Features</div><h2>Built for the moments you can&#x27;t call for help.</h2><p>Everything runs on the watch. The phone app is an optional companion with better reception and a big screen for settings.</p></div>
+  <div class="raster"><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-5 3 10 3-14 3 9h5"/></svg></div><h3>Seizure detection</h3><p>Strength, rhythm and duration, checked once per second. Separate detectors for focal motor and hyperkinetic seizures.</p><div class="daten">2–8 Hz · per seizure type</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6l-4 5M12 13l5 3M8 10h8M4 21h16"/></svg></div><h3>Fall detection</h3><p>Impact, position and stillness afterwards. Calibrated on your own falls onto a bed.</p><div class="daten">impact · position · stillness</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Emergency alert</h3><p>SMS with location and map link, then calls in order until someone answers. Phone first, watch eSIM as fallback.</p><div class="daten">SMS · map link · calls</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><h3>Countdown &amp; all clear</h3><p>A 15-second countdown to cancel false alarms. “I&#x27;m OK” sends an all-clear to everyone who was notified.</p><div class="daten">cancel · all clear</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 21h5"/></svg></div><h3>Learns your false alarms</h3><p>Name a false alarm – dancing, clapping, sports – and EpiEye recognises it next time. Very strong or long movement always alarms.</p><div class="daten">on-device learning</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.6 6.6"/></svg></div><h3>Medication reminders</h3><p>Times, weekdays and notes per medication. Missed doses can notify your first contact.</p><div class="daten">reminders · missed → SMS</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div><h3>Knows when it&#x27;s off</h3><p>Pauses while charging or not worn and reminds you on the phone to put the watch back on.</p><div class="daten">off-body · skin contact</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg></div><h3>8 languages</h3><p>English, German, Turkish, Spanish, Italian, French, Slovak and Arabic – each contact gets the SMS in their own language.</p><div class="daten">EN DE TR ES IT FR SK AR</div></article></div>
+</div></section>
+
+<section id="ablauf"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">How it works</div><h2>From the first jerk to the first call.</h2><p>A typical alarm with the default settings.</p></div>
+  <div class="ablauf"><div class="schritt  reveal"><time>0 s</time><h3>Suspicion</h3><p>Strong, rhythmic movement above your personal threshold. The screen turns on.</p></div><div class="schritt  reveal"><time>5 s</time><h3>Alarm and countdown</h3><p>The movement lasts. The watch vibrates and sounds, a 15-second countdown starts – one tap cancels it.</p></div><div class="schritt rot reveal"><time>20 s</time><h3>Your contacts are notified</h3><p>SMS with your name, location and a map link. Then calls, one contact after another – the speaker is on, so they can hear the room.</p></div><div class="schritt gruen reveal"><time>later</time><h3>“I&#x27;m OK”</h3><p>Tap “I&#x27;m OK” and everyone who was notified gets an all-clear.</p></div></div>
+</div></section>
+
+<section id="daten"><div class="wrap">
+  <div class="band reveal">
+    <div><div class="abschnitt-kopf" style="margin:0"><div class="nr">Your data</div><h2>Your data never leaves your devices.</h2><p>EpiEye has no accounts and no server. Measurements, the history and what the app has learned stay on your watch and phone.</p></div><ul><li>No account, no cloud, no tracking</li><li>Export your data as a file whenever you want</li><li>View it on this website – the file is read only in your browser and never uploaded</li><li>Restore your learning profiles on a new watch</li></ul></div>
+    <div class="datei"><span class="etikett-bald">coming soon</span><b>Drop your EpiEye export here</b>Read locally in your browser · nothing is uploaded</div>
+  </div>
+</div></section>
+
+<section id="sicherheit"><div class="wrap">
+  <div class="sicher reveal">
+    <div class="abschnitt-kopf"><div class="nr" style="color:var(--warn)">Safety</div><h2>Please read before you rely on EpiEye.</h2></div>
+    <ul><li>EpiEye is a private, free project and <b>not a medical device</b>. It is not certified and not clinically tested.</li><li>It can <b>miss seizures</b> and raise <b>false alarms</b>. Seizures with little movement (e.g. absences) are usually not detected.</li><li>It only works when the watch is worn and charged and the phone or mobile network can be reached.</li><li>It does <b>not replace</b> medical treatment, supervision by other people or the emergency number (112 in the EU).</li><li>Do not change your medication or precautions because of this app.</li><li>Talk to your neurologist about professional monitoring and whether EpiEye makes sense for you.</li></ul>
+  </div>
+</div></section>
+
+<section id="installation"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">Install</div><h2>Watch first, phone optional.</h2><p>EpiEye is not in Google Play. You install it yourself from the GitHub release – once, with wireless debugging.</p></div>
+  <div class="zwei reveal">
+    <ol class="install"><li>Download both APK files from the same <a href="https://github.com/turgayturk/epieye/releases">GitHub release</a>.</li><li>On the watch: Settings › About watch › Software › tap <i>Software version</i> until developer options appear.</li><li>Turn on <i>ADB debugging</i> and <i>Wireless debugging</i> (watch and PC/phone on the same Wi-Fi).</li><li>Install with <code>adb install</code> from a PC, or with a Wear OS installer app on your phone.</li><li>Set the deep-sleep exemption: <code>adb shell dumpsys deviceidle whitelist +io.github.turgayturk.epieye</code></li><li>Install the phone app (optional) and open EpiEye on the watch.</li></ol>
+    <div><table class="tabelle"><tr><td>Watch</td><td>Wear OS 3 or newer (Android 11+). Developed and tested on a Samsung Galaxy Watch Ultra 2.</td></tr><tr><td>Phone (optional)</td><td>Android 11 or newer. Call detection needs Android 13+.</td></tr><tr><td>Price</td><td>Free. No ads, no in-app purchases, no data collection.</td></tr><tr><td>License</td><td>GNU GPL v3 – free software, without any warranty.</td></tr></table></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">FAQ</div><h2>Questions</h2></div>
+  <details class="reveal"><summary>Is EpiEye a medical device?</summary><p>No. It is a private open-source project without certification or clinical testing. Certified seizure detection products exist – ask your neurologist which one suits you.</p></details><details class="reveal"><summary>What does it cost?</summary><p>Nothing. EpiEye is free software under the GNU GPL v3 and is published only on GitHub.</p></details><details class="reveal"><summary>Which watches are supported?</summary><p>Wear OS 3 or newer. It is developed and tested on a Samsung Galaxy Watch Ultra 2; other Wear OS watches should work but are untested.</p></details><details class="reveal"><summary>Where are my data stored?</summary><p>Only on your watch and phone. During an alarm, your name and location are sent by SMS to your emergency contacts – nothing else leaves your devices.</p></details><details class="reveal"><summary>Which seizures can it detect?</summary><p>Seizures with strong, rhythmic arm movement on the arm that wears the watch, typically tonic-clonic seizures, plus falls. Focal seizures without strong movement and absences are usually not detected.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><h4>EpiEye</h4><p>Free and open-source seizure alerts for Wear OS. © 2026 Turgay Türk. Licensed under the GNU GPL v3, without any warranty.</p><p>Code, releases and issues on <a href="https://github.com/turgayturk/epieye">GitHub</a>.</p></div>
+  <div><h4>Privacy on this website</h4><p>This website uses no cookies, no analytics and no external fonts. It is hosted on GitHub Pages; GitHub processes your IP address to deliver the pages (see GitHub&#x27;s privacy statement).</p></div>
+</div></footer>
+<script src="signal.js" defer></script>
+<script src="effekte.js" defer></script>
+</body>
+</html>

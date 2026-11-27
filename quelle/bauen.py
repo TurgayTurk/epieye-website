@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""
+EpiEye – Website bauen (statisch, für GitHub Pages unter epieye.app).
+
+Aufruf im Ordner dieses Skripts:  python bauen.py
+Erzeugt ../docs/ : index.html (Englisch), de/index.html (Deutsch), stil.css, signal.js, assets/, CNAME.
+Texte stehen unten in TEXTE['en'] und TEXTE['de'] – beide Sprachen immer gemeinsam ändern.
+Keine Cookies, kein Tracking, keine externen Schriften (DSGVO).
+"""
+import html, os, shutil
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+ZIEL = os.path.join(HIER, '..', 'docs')
+REPO = 'https://github.com/turgayturk/epieye'
+RELEASES = REPO + '/releases'
+DOMAIN = 'epieye.app'
+
+# Kleine Linien-Symbole (24er Raster)
+SYM = {
+    'welle': '<path d="M2 12h4l2-5 3 10 3-14 3 9h5"/>',
+    'sturz': '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6l-4 5M12 13l5 3M8 10h8M4 21h16"/>',
+    'sms': '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    'uhr': '<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',
+    'lernen': '<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 21h5"/>',
+    'pille': '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.6 6.6"/>',
+    'pause': '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+    'sprache': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>',
+}
+
+def sym(n):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true">{SYM[n]}</svg>'
+
+TEXTE = {
+ 'en': dict(
+  lang='en', titel='EpiEye – seizure alerts for Wear OS', anderes='DE', anderes_url='de/', basis='',
+  beschreibung='EpiEye is a free, open-source app for Wear OS watches that detects the rhythmic jerking of tonic-clonic seizures and falls, and alerts the people you choose with your location.',
+  nav=[('#funktionen','Features'),('#ablauf','How it works'),('#daten','Your data'),('#sicherheit','Safety'),('#installation','Install')],
+  braue='Open source · Wear OS · Free',
+  h1='Seizure alerts <em>on your wrist.</em>',
+  lead='EpiEye watches for the strong, rhythmic jerking of tonic-clonic seizures and for falls. If you can\'t cancel the countdown, it texts your location to the people you choose and calls them, one after another.',
+  k_download='Download', k_bald='coming soon', k_quelle='Source code',
+  kurzhinweis='Not a medical device. EpiEye can miss seizures and raise false alarms. It does not replace medical care, supervision or the emergency services.',
+  uhr_e=['STRENGTH · RHYTHM · TIME','SMS + LOCATION','CALLS IN ORDER'],
+  mon_nr='Live view', mon_h2='Movement, measured every second.',
+  mon_p='EpiEye looks at how strong your wrist moves and how regular the rhythm is. Walking is slow and weak, brushing teeth is fast but short, a seizure is strong, rhythmic and lasts. Only when all three come together does a suspicion turn into an alarm.',
+  mon_labels=dict(ruhig='CALM', verdacht='SUSPICION', alarm='ALARM · COUNTDOWN', grenze='threshold', komma='.'),
+  mon_staerke='strength', mon_rhythmus='rhythm', mon_fuss='Illustration – not real measurements. Thresholds are set per person through calibration.',
+  f_nr='Features', f_h2='Built for the moments you can\'t call for help.', f_p='Everything runs on the watch. The phone app is an optional companion with better reception and a big screen for settings.',
+  karten=[
+   ('welle','Seizure detection','Strength, rhythm and duration, checked once per second. Separate detectors for focal motor and hyperkinetic seizures.','2–8 Hz · per seizure type'),
+   ('sturz','Fall detection','Impact, position and stillness afterwards. Calibrated on your own falls onto a bed.','impact · position · stillness'),
+   ('sms','Emergency alert','SMS with location and map link, then calls in order until someone answers. Phone first, watch eSIM as fallback.','SMS · map link · calls'),
+   ('uhr','Countdown & all clear','A 15-second countdown to cancel false alarms. “I\'m OK” sends an all-clear to everyone who was notified.','cancel · all clear'),
+   ('lernen','Learns your false alarms','Name a false alarm – dancing, clapping, sports – and EpiEye recognises it next time. Very strong or long movement always alarms.','on-device learning'),
+   ('pille','Medication reminders','Times, weekdays and notes per medication. Missed doses can notify your first contact.','reminders · missed → SMS'),
+   ('pause','Knows when it\'s off','Pauses while charging or not worn and reminds you on the phone to put the watch back on.','off-body · skin contact'),
+   ('sprache','8 languages','English, German, Turkish, Spanish, Italian, French, Slovak and Arabic – each contact gets the SMS in their own language.','EN DE TR ES IT FR SK AR'),
+  ],
+  a_nr='How it works', a_h2='From the first jerk to the first call.', a_p='A typical alarm with the default settings.',
+  schritte=[
+   ('', '0 s','Suspicion','Strong, rhythmic movement above your personal threshold. The screen turns on.'),
+   ('', '5 s','Alarm and countdown','The movement lasts. The watch vibrates and sounds, a 15-second countdown starts – one tap cancels it.'),
+   ('rot','20 s','Your contacts are notified','SMS with your name, location and a map link. Then calls, one contact after another – the speaker is on, so they can hear the room.'),
+   ('gruen','later','“I\'m OK”','Tap “I\'m OK” and everyone who was notified gets an all-clear.'),
+  ],
+  d_nr='Your data', d_h2='Your data never leaves your devices.',
+  d_p='EpiEye has no accounts and no server. Measurements, the history and what the app has learned stay on your watch and phone.',
+  d_liste=['No account, no cloud, no tracking','Export your data as a file whenever you want','View it on this website – the file is read only in your browser and never uploaded','Restore your learning profiles on a new watch'],
+  d_datei='Drop your EpiEye export here', d_datei2='Read locally in your browser · nothing is uploaded', d_bald='coming soon',
+  s_nr='Safety', s_h2='Please read before you rely on EpiEye.',
+  s_liste=['EpiEye is a private, free project and <b>not a medical device</b>. It is not certified and not clinically tested.',
+    'It can <b>miss seizures</b> and raise <b>false alarms</b>. Seizures with little movement (e.g. absences) are usually not detected.',
+    'It only works when the watch is worn and charged and the phone or mobile network can be reached.',
+    'It does <b>not replace</b> medical treatment, supervision by other people or the emergency number (112 in the EU).',
+    'Do not change your medication or precautions because of this app.',
+    'Talk to your neurologist about professional monitoring and whether EpiEye makes sense for you.'],
+  i_nr='Install', i_h2='Watch first, phone optional.',
+  i_p='EpiEye is not in Google Play. You install it yourself from the GitHub release – once, with wireless debugging.',
+  i_schritte=['Download both APK files from the same <a href="%s">GitHub release</a>.' % RELEASES,
+    'On the watch: Settings › About watch › Software › tap <i>Software version</i> until developer options appear.',
+    'Turn on <i>ADB debugging</i> and <i>Wireless debugging</i> (watch and PC/phone on the same Wi-Fi).',
+    'Install with <code>adb install</code> from a PC, or with a Wear OS installer app on your phone.',
+    'Set the deep-sleep exemption: <code>adb shell dumpsys deviceidle whitelist +io.github.turgayturk.epieye</code>',
+    'Install the phone app (optional) and open EpiEye on the watch.'],
+  i_tab=[('Watch','Wear OS 3 or newer (Android 11+). Developed and tested on a Samsung Galaxy Watch Ultra 2.'),
+         ('Phone (optional)','Android 11 or newer. Call detection needs Android 13+.'),
+         ('Price','Free. No ads, no in-app purchases, no data collection.'),
+         ('License','GNU GPL v3 – free software, without any warranty.')],
+  faq_nr='FAQ', faq_h2='Questions',
+  faq=[('Is EpiEye a medical device?','No. It is a private open-source project without certification or clinical testing. Certified seizure detection products exist – ask your neurologist which one suits you.'),
+       ('What does it cost?','Nothing. EpiEye is free software under the GNU GPL v3 and is published only on GitHub.'),
+       ('Which watches are supported?','Wear OS 3 or newer. It is developed and tested on a Samsung Galaxy Watch Ultra 2; other Wear OS watches should work but are untested.'),
+       ('Where are my data stored?','Only on your watch and phone. During an alarm, your name and location are sent by SMS to your emergency contacts – nothing else leaves your devices.'),
+       ('Which seizures can it detect?','Seizures with strong, rhythmic arm movement on the arm that wears the watch, typically tonic-clonic seizures, plus falls. Focal seizures without strong movement and absences are usually not detected.')],
+  fuss_h='EpiEye', fuss_p='Free and open-source seizure alerts for Wear OS. © 2026 Turgay Türk. Licensed under the GNU GPL v3, without any warranty.',
+  ds_h='Privacy on this website', ds_p='This website uses no cookies, no analytics and no external fonts. It is hosted on GitHub Pages; GitHub processes your IP address to deliver the pages (see GitHub\'s privacy statement).',
+  kopie=dict(kopieren='Copy', kopiert='Copied ✓', markiert='Selected – press Ctrl+C'),
+  quelle_h='Source', quelle_p='Code, releases and issues on <a href="%s">GitHub</a>.' % REPO,
+ ),
+ 'de': dict(
+  lang='de', titel='EpiEye – Anfallsalarm für Wear OS', anderes='EN', anderes_url='../', basis='../',
+  beschreibung='EpiEye ist eine kostenlose Open-Source-App für Wear-OS-Uhren. Sie erkennt das rhythmische Zucken tonisch-klonischer Anfälle und Stürze und alarmiert die Menschen deiner Wahl mit deinem Standort.',
+  nav=[('#funktionen','Funktionen'),('#ablauf','So funktioniert\'s'),('#daten','Deine Daten'),('#sicherheit','Sicherheit'),('#installation','Installation')],
+  braue='Open Source · Wear OS · Kostenlos',
+  h1='Anfallsalarm <em>am Handgelenk.</em>',
+  lead='EpiEye achtet auf das kräftige, rhythmische Zucken tonisch-klonischer Anfälle und auf Stürze. Kannst du den Countdown nicht abbrechen, schickt EpiEye deinen Standort per SMS an die Menschen deiner Wahl und ruft sie nacheinander an.',
+  k_download='Download', k_bald='bald', k_quelle='Quellcode',
+  kurzhinweis='Kein Medizinprodukt. EpiEye kann Anfälle übersehen und Fehlalarme geben. Ersetzt keine ärztliche Behandlung, keine Aufsicht und keinen Notruf.',
+  uhr_e=['STÄRKE · RHYTHMUS · ZEIT','SMS + STANDORT','ANRUFE NACHEINANDER'],
+  mon_nr='Live-Ansicht', mon_h2='Bewegung, jede Sekunde gemessen.',
+  mon_p='EpiEye schaut, wie stark sich dein Handgelenk bewegt und wie gleichmäßig der Rhythmus ist. Gehen ist langsam und schwach, Zähneputzen schnell, aber kurz, ein Anfall kräftig, rhythmisch und anhaltend. Erst wenn alles zusammenkommt, wird aus einem Verdacht ein Alarm.',
+  mon_labels=dict(ruhig='RUHIG', verdacht='VERDACHT', alarm='ALARM · COUNTDOWN', grenze='Grenze', komma=','),
+  mon_staerke='Stärke', mon_rhythmus='Rhythmus', mon_fuss='Illustration – keine echten Messwerte. Die Grenzen stellt jede Person per Kalibrierung selbst ein.',
+  f_nr='Funktionen', f_h2='Für die Momente, in denen du nicht selbst Hilfe rufen kannst.', f_p='Alles läuft auf der Uhr. Die Handy-App ist eine optionale Ergänzung mit besserem Empfang und großem Bildschirm für die Einstellungen.',
+  karten=[
+   ('welle','Anfallserkennung','Stärke, Rhythmus und Dauer, jede Sekunde geprüft. Eigene Erkenner für fokal motorische und hyperkinetische Anfälle.','2–8 Hz · je Anfallsart'),
+   ('sturz','Sturzerkennung','Aufprall, Lage und Stille danach. Kalibriert mit deinen eigenen Stürzen aufs Bett.','Aufprall · Lage · Stille'),
+   ('sms','Notruf','SMS mit Standort und Karten-Link, danach Anrufe nacheinander, bis jemand abnimmt. Zuerst übers Handy, sonst über die eSIM der Uhr.','SMS · Karte · Anrufe'),
+   ('uhr','Countdown & Entwarnung','15 Sekunden Countdown zum Abbrechen von Fehlalarmen. „Mir geht\'s gut“ schickt allen Benachrichtigten eine Entwarnung.','abbrechen · Entwarnung'),
+   ('lernen','Lernt deine Fehlalarme','Benenne einen Fehlalarm – Tanzen, Klatschen, Sport – und EpiEye erkennt ihn beim nächsten Mal. Sehr starke oder lange Bewegung löst immer aus.','Lernen auf dem Gerät'),
+   ('pille','Medikamenten-Erinnerung','Uhrzeiten, Wochentage und Hinweise je Medikament. Bei verpasster Einnahme kann dein erster Kontakt eine SMS bekommen.','Erinnern · verpasst → SMS'),
+   ('pause','Merkt, wenn sie nicht getragen wird','Pausiert beim Laden oder abgelegt und erinnert dich am Handy, die Uhr wieder anzulegen.','Tragen · Hautkontakt'),
+   ('sprache','8 Sprachen','Deutsch, Englisch, Türkisch, Spanisch, Italienisch, Französisch, Slowakisch und Arabisch – jeder Kontakt bekommt die SMS in seiner Sprache.','DE EN TR ES IT FR SK AR'),
+  ],
+  a_nr='So funktioniert\'s', a_h2='Vom ersten Zucken bis zum ersten Anruf.', a_p='Ein typischer Alarm mit den Standard-Einstellungen.',
+  schritte=[
+   ('', '0 s','Verdacht','Kräftige, rhythmische Bewegung über deiner persönlichen Grenze. Der Bildschirm geht an.'),
+   ('', '5 s','Alarm und Countdown','Die Bewegung hält an. Die Uhr vibriert und piept, 15 Sekunden Countdown – ein Tippen bricht ab.'),
+   ('rot','20 s','Deine Kontakte werden benachrichtigt','SMS mit Name, Standort und Karten-Link. Dann Anrufe, ein Kontakt nach dem anderen – mit Lautsprecher, damit man den Raum hört.'),
+   ('gruen','später','„Mir geht\'s gut“','Ein Tippen auf „Mir geht\'s gut“, und alle Benachrichtigten bekommen eine Entwarnung.'),
+  ],
+  d_nr='Deine Daten', d_h2='Deine Daten verlassen nie deine Geräte.',
+  d_p='EpiEye hat keine Konten und keinen Server. Messwerte, Verlauf und das, was die App gelernt hat, bleiben auf deiner Uhr und deinem Handy.',
+  d_liste=['Kein Konto, keine Cloud, kein Tracking','Exportiere deine Daten jederzeit als Datei','Sieh sie dir auf dieser Website an – die Datei wird nur in deinem Browser gelesen und nie hochgeladen','Stelle deine Lernprofile auf einer neuen Uhr wieder her'],
+  d_datei='EpiEye-Export hier ablegen', d_datei2='Wird nur in deinem Browser gelesen · nichts wird hochgeladen', d_bald='bald',
+  s_nr='Sicherheit', s_h2='Bitte lies das, bevor du dich auf EpiEye verlässt.',
+  s_liste=['EpiEye ist ein privates, kostenloses Projekt und <b>kein Medizinprodukt</b>. Es ist nicht zertifiziert und nicht klinisch geprüft.',
+    'Die App kann <b>Anfälle übersehen</b> und <b>Fehlalarme</b> auslösen. Anfälle mit wenig Bewegung (z. B. Absencen) erkennt sie meist nicht.',
+    'Sie funktioniert nur, wenn die Uhr getragen wird, geladen ist und Handy oder Mobilfunk erreichbar sind.',
+    'Sie <b>ersetzt nicht</b> ärztliche Behandlung, Aufsicht durch andere Menschen oder den Notruf (in der EU 112).',
+    'Ändere deine Medikamente oder Vorsichtsmaßnahmen nicht wegen dieser App.',
+    'Sprich mit deiner Neurologin oder deinem Neurologen über professionelle Überwachung und darüber, ob EpiEye für dich sinnvoll ist.'],
+  i_nr='Installation', i_h2='Zuerst die Uhr, das Handy ist optional.',
+  i_p='EpiEye ist nicht in Google Play. Du installierst es selbst aus dem GitHub-Release – einmalig, per kabellosem Debugging.',
+  i_schritte=['Beide APK-Dateien aus demselben <a href="%s">GitHub-Release</a> herunterladen.' % RELEASES,
+    'Auf der Uhr: Einstellungen › Uhr-Info › Software › <i>Softwareversion</i> mehrmals antippen, bis die Entwickleroptionen erscheinen.',
+    '<i>ADB-Debugging</i> und <i>Kabelloses Debugging</i> einschalten (Uhr und PC/Handy im selben WLAN).',
+    'Mit <code>adb install</code> vom PC installieren oder mit einer Installer-App für Wear OS am Handy.',
+    'Tiefschlaf-Ausnahme setzen: <code>adb shell dumpsys deviceidle whitelist +io.github.turgayturk.epieye</code>',
+    'Handy-App installieren (optional) und EpiEye auf der Uhr öffnen.'],
+  i_tab=[('Uhr','Wear OS 3 oder neuer (Android 11+). Entwickelt und getestet auf der Samsung Galaxy Watch Ultra 2.'),
+         ('Handy (optional)','Android 11 oder neuer. Die Anruf-Erkennung braucht Android 13+.'),
+         ('Preis','Kostenlos. Keine Werbung, keine In-App-Käufe, keine Datensammlung.'),
+         ('Lizenz','GNU GPL v3 – freie Software, ohne jede Gewährleistung.')],
+  faq_nr='FAQ', faq_h2='Fragen',
+  faq=[('Ist EpiEye ein Medizinprodukt?','Nein. Es ist ein privates Open-Source-Projekt ohne Zertifizierung und ohne klinische Prüfung. Es gibt zertifizierte Produkte zur Anfallserkennung – frag deine Neurologin oder deinen Neurologen, welches zu dir passt.'),
+       ('Was kostet EpiEye?','Nichts. EpiEye ist freie Software unter der GNU GPL v3 und wird nur auf GitHub veröffentlicht.'),
+       ('Welche Uhren werden unterstützt?','Wear OS 3 oder neuer. Entwickelt und getestet auf der Samsung Galaxy Watch Ultra 2; andere Wear-OS-Uhren sollten funktionieren, sind aber ungetestet.'),
+       ('Wo werden meine Daten gespeichert?','Nur auf deiner Uhr und deinem Handy. Bei einem Alarm gehen dein Name und dein Standort per SMS an deine Notfallkontakte – sonst verlässt nichts deine Geräte.'),
+       ('Welche Anfälle erkennt EpiEye?','Anfälle mit kräftiger, rhythmischer Bewegung des Arms, an dem die Uhr sitzt – typischerweise tonisch-klonische Anfälle –, dazu Stürze. Fokale Anfälle ohne starke Bewegung und Absencen erkennt die App meist nicht.')],
+  fuss_h='EpiEye', fuss_p='Freier, quelloffener Anfallsalarm für Wear OS. © 2026 Turgay Türk. Lizenz GNU GPL v3, ohne jede Gewährleistung.',
+  ds_h='Datenschutz auf dieser Website', ds_p='Diese Website verwendet keine Cookies, keine Statistik und keine externen Schriften. Sie liegt auf GitHub Pages; GitHub verarbeitet deine IP-Adresse, um die Seiten auszuliefern (siehe Datenschutzerklärung von GitHub).',
+  kopie=dict(kopieren='Kopieren', kopiert='Kopiert ✓', markiert='Markiert – Strg+C drücken'),
+  quelle_h='Quellcode', quelle_p='Code, Releases und Fehlermeldungen auf <a href="%s">GitHub</a>.' % REPO,
+ ),
+}
+
+def e(s):
+    return html.escape(s, quote=True)
+
+def seite(t):
+    b = t['basis']
+    nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in t['nav'])
+    karten = ''.join(
+        f'<article class="karte reveal"><div class="symbol">{sym(s)}</div><h3>{e(h)}</h3><p>{e(p)}</p><div class="daten">{e(d)}</div></article>'
+        for s, h, p, d in t['karten'])
+    schritte = ''.join(
+        f'<div class="schritt {k} reveal"><time>{e(z)}</time><h3>{e(h)}</h3><p>{e(p)}</p></div>' for k, z, h, p in t['schritte'])
+    dliste = ''.join(f'<li>{e(x)}</li>' for x in t['d_liste'])
+    sliste = ''.join(f'<li>{x}</li>' for x in t['s_liste'])
+    inst = ''.join(f'<li>{x}</li>' for x in t['i_schritte'])
+    tab = ''.join(f'<tr><td>{e(a)}</td><td>{e(b_)}</td></tr>' for a, b_ in t['i_tab'])
+    faq = ''.join(f'<details class="reveal"><summary>{e(f)}</summary><p>{e(a)}</p></details>' for f, a in t['faq'])
+    labels = e(__import__('json').dumps(t['mon_labels'], ensure_ascii=False))
+    kopie = e(__import__('json').dumps(t['kopie'], ensure_ascii=False))
+    ue = t['uhr_e']
+    return f'''<!doctype html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(t['titel'])}</title>
+<meta name="description" content="{e(t['beschreibung'])}">
+<meta name="theme-color" content="#0a0816">
+<meta property="og:title" content="{e(t['titel'])}">
+<meta property="og:description" content="{e(t['beschreibung'])}">
+<meta property="og:image" content="https://{DOMAIN}/assets/logo.png">
+<link rel="icon" href="{b}assets/favicon.png">
+<link rel="apple-touch-icon" href="{b}assets/icon-192.png">
+<link rel="alternate" hreflang="en" href="https://{DOMAIN}/">
+<link rel="alternate" hreflang="de" href="https://{DOMAIN}/de/">
+<link rel="stylesheet" href="{b}stil.css">
+</head>
+<body data-texte="{kopie}">
+<div class="fortschritt" aria-hidden="true"></div>
+<header class="kopf"><div class="wrap">
+  <a class="marke" href="#top"><img src="{b}assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
+  <nav class="nav" aria-label="Main">{nav}</nav>
+  <a class="sprache" href="{t['anderes_url']}" lang="{t['anderes'].lower()}">{t['anderes']}</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="augenbraue">{e(t['braue'])}</div>
+    <h1>{t['h1']}</h1>
+    <p class="lead">{e(t['lead'])}</p>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="{RELEASES}">{e(t['k_download'])} <small>· {e(t['k_bald'])}</small></a>
+      <a class="knopf" href="{REPO}">{e(t['k_quelle'])}</a>
+    </div>
+    <p class="hinweis-kurz">⚠ {e(t['kurzhinweis'])}</p>
+  </div>
+  <div class="uhr" aria-hidden="true">
+    <div class="puls"></div><div class="puls b"></div>
+    <div class="ring"></div>
+    <div class="glas"><img src="{b}assets/auge.png" alt=""></div>
+    <span class="etikett e1">{e(ue[0])}</span><span class="etikett e2">{e(ue[1])}</span><span class="etikett e3">{e(ue[2])}</span>
+  </div>
+</div></section>
+
+<section id="monitor"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(t['mon_nr'])}</div><h2>{e(t['mon_h2'])}</h2><p>{e(t['mon_p'])}</p></div>
+  <div class="monitor reveal" data-labels="{labels}">
+    <div class="monitor-kopf">
+      <span class="zustand"><i></i><span>{e(t['mon_labels']['ruhig'])}</span></span>
+      <span class="werte"><span>{e(t['mon_staerke'])} <b data-w="staerke">1{t['mon_labels']['komma']}5</b></span><span>{e(t['mon_rhythmus'])} <b data-w="hz">–</b> Hz</span></span>
+    </div>
+    <canvas id="signal" role="img" aria-label="{e(t['mon_fuss'])}"></canvas>
+    <div class="monitor-fuss">{e(t['mon_fuss'])}</div>
+  </div>
+</div></section>
+
+<section id="funktionen"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(t['f_nr'])}</div><h2>{e(t['f_h2'])}</h2><p>{e(t['f_p'])}</p></div>
+  <div class="raster">{karten}</div>
+</div></section>
+
+<section id="ablauf"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(t['a_nr'])}</div><h2>{e(t['a_h2'])}</h2><p>{e(t['a_p'])}</p></div>
+  <div class="ablauf">{schritte}</div>
+</div></section>
+
+<section id="daten"><div class="wrap">
+  <div class="band reveal">
+    <div><div class="abschnitt-kopf" style="margin:0"><div class="nr">{e(t['d_nr'])}</div><h2>{e(t['d_h2'])}</h2><p>{e(t['d_p'])}</p></div><ul>{dliste}</ul></div>
+    <div class="datei"><span class="etikett-bald">{e(t['d_bald'])}</span><b>{e(t['d_datei'])}</b>{e(t['d_datei2'])}</div>
+  </div>
+</div></section>
+
+<section id="sicherheit"><div class="wrap">
+  <div class="sicher reveal">
+    <div class="abschnitt-kopf"><div class="nr" style="color:var(--warn)">{e(t['s_nr'])}</div><h2>{e(t['s_h2'])}</h2></div>
+    <ul>{sliste}</ul>
+  </div>
+</div></section>
+
+<section id="installation"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(t['i_nr'])}</div><h2>{e(t['i_h2'])}</h2><p>{e(t['i_p'])}</p></div>
+  <div class="zwei reveal">
+    <ol class="install">{inst}</ol>
+    <div><table class="tabelle">{tab}</table></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(t['faq_nr'])}</div><h2>{e(t['faq_h2'])}</h2></div>
+  {faq}
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><h4>{e(t['fuss_h'])}</h4><p>{e(t['fuss_p'])}</p><p>{t['quelle_p']}</p></div>
+  <div><h4>{e(t['ds_h'])}</h4><p>{e(t['ds_p'])}</p></div>
+</div></footer>
+<script src="{b}signal.js" defer></script>
+<script src="{b}effekte.js" defer></script>
+</body>
+</html>
+'''
+
+def main():
+    if os.path.isdir(ZIEL):
+        shutil.rmtree(ZIEL)
+    os.makedirs(os.path.join(ZIEL, 'de'))
+    shutil.copytree(os.path.join(HIER, 'assets'), os.path.join(ZIEL, 'assets'))
+    for f in ('stil.css', 'signal.js', 'effekte.js'):
+        shutil.copy(os.path.join(HIER, f), ZIEL)
+    open(os.path.join(ZIEL, 'index.html'), 'w', encoding='utf-8').write(seite(TEXTE['en']))
+    open(os.path.join(ZIEL, 'de', 'index.html'), 'w', encoding='utf-8').write(seite(TEXTE['de']))
+    open(os.path.join(ZIEL, 'CNAME'), 'w').write(DOMAIN + '\n')
+    print('Website gebaut in', os.path.abspath(ZIEL))
+
+if __name__ == '__main__':
+    main()
