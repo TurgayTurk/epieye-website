@@ -299,6 +299,14 @@ def main():
     open(os.path.join(ZIEL, 'index.html'), 'w', encoding='utf-8').write(seite(TEXTE['en']))
     open(os.path.join(ZIEL, 'de', 'index.html'), 'w', encoding='utf-8').write(seite(TEXTE['de']))
     open(os.path.join(ZIEL, 'CNAME'), 'w').write(DOMAIN + '\n')
+    # Suchmaschinen: alles erlaubt, Sitemap mit beiden Sprachen
+    open(os.path.join(ZIEL, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')
+    open(os.path.join(ZIEL, 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>https://{DOMAIN}/</loc></url>\n'
+        f'  <url><loc>https://{DOMAIN}/de/</loc></url>\n'
+        '</urlset>\n')
     print('Website gebaut in', os.path.abspath(ZIEL))
 
 if __name__ == '__main__':
