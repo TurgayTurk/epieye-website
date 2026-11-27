@@ -11,8 +11,11 @@ import html, os, shutil
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ZIEL = os.path.join(HIER, '..', 'docs')
-REPO = 'https://github.com/turgayturk/epieye'
+REPO = 'https://github.com/TurgayTurk/epieye'
 RELEASES = REPO + '/releases'
+# Feste Dateinamen im Release → direkte Links auf die neueste Version
+APK_UHR = RELEASES + '/latest/download/epieye-watch.apk'
+APK_HANDY = RELEASES + '/latest/download/epieye-phone.apk'
 DOMAIN = 'epieye.app'
 
 # Kleine Linien-Symbole (24er Raster)
@@ -38,7 +41,7 @@ TEXTE = {
   braue='Open source · Wear OS · Free',
   h1='Seizure alerts <em>on your wrist.</em>',
   lead='EpiEye watches for the strong, rhythmic jerking of tonic-clonic seizures and for falls. If you can\'t cancel the countdown, it texts your location to the people you choose and calls them, one after another.',
-  k_download='Download', k_bald='coming soon', k_quelle='Source code',
+  k_uhr='Watch app', k_handy='Phone app', k_apk='APK · Beta', k_alle='All releases', k_quelle='Source code',
   kurzhinweis='Not a medical device. EpiEye can miss seizures and raise false alarms. It does not replace medical care, supervision or the emergency services.',
   uhr_e=['STRENGTH · RHYTHM · TIME','SMS + LOCATION','CALLS IN ORDER'],
   mon_nr='Live view', mon_h2='Movement, measured every second.',
@@ -104,7 +107,7 @@ TEXTE = {
   braue='Open Source · Wear OS · Kostenlos',
   h1='Anfallsalarm <em>am Handgelenk.</em>',
   lead='EpiEye achtet auf das kräftige, rhythmische Zucken tonisch-klonischer Anfälle und auf Stürze. Kannst du den Countdown nicht abbrechen, schickt EpiEye deinen Standort per SMS an die Menschen deiner Wahl und ruft sie nacheinander an.',
-  k_download='Download', k_bald='bald', k_quelle='Quellcode',
+  k_uhr='Uhr-App', k_handy='Handy-App', k_apk='APK · Beta', k_alle='Alle Versionen', k_quelle='Quellcode',
   kurzhinweis='Kein Medizinprodukt. EpiEye kann Anfälle übersehen und Fehlalarme geben. Ersetzt keine ärztliche Behandlung, keine Aufsicht und keinen Notruf.',
   uhr_e=['STÄRKE · RHYTHMUS · ZEIT','SMS + STANDORT','ANRUFE NACHEINANDER'],
   mon_nr='Live-Ansicht', mon_h2='Bewegung, jede Sekunde gemessen.',
@@ -216,8 +219,10 @@ def seite(t):
     <h1>{t['h1']}</h1>
     <p class="lead">{e(t['lead'])}</p>
     <div class="knoepfe">
-      <a class="knopf haupt" href="{RELEASES}">{e(t['k_download'])} <small>· {e(t['k_bald'])}</small></a>
+      <a class="knopf haupt" href="{APK_UHR}">{e(t['k_uhr'])} <small>· {e(t['k_apk'])}</small></a>
+      <a class="knopf haupt" href="{APK_HANDY}">{e(t['k_handy'])} <small>· {e(t['k_apk'])}</small></a>
       <a class="knopf" href="{REPO}">{e(t['k_quelle'])}</a>
+      <a class="knopf" href="{RELEASES}">{e(t['k_alle'])}</a>
     </div>
     <p class="hinweis-kurz">⚠ {e(t['kurzhinweis'])}</p>
   </div>
@@ -290,10 +295,8 @@ def seite(t):
 '''
 
 def main():
-    if os.path.isdir(ZIEL):
-        shutil.rmtree(ZIEL)
-    os.makedirs(os.path.join(ZIEL, 'de'))
-    shutil.copytree(os.path.join(HIER, 'assets'), os.path.join(ZIEL, 'assets'))
+    os.makedirs(os.path.join(ZIEL, 'de'), exist_ok=True)
+    shutil.copytree(os.path.join(HIER, 'assets'), os.path.join(ZIEL, 'assets'), dirs_exist_ok=True)
     for f in ('stil.css', 'signal.js', 'effekte.js'):
         shutil.copy(os.path.join(HIER, f), ZIEL)
     open(os.path.join(ZIEL, 'index.html'), 'w', encoding='utf-8').write(seite(TEXTE['en']))
