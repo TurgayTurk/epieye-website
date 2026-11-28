@@ -16,7 +16,12 @@
   } else zeigen.forEach(el => el.classList.add('sichtbar'));
 
   // Navigation: aktiven Abschnitt markieren
-  const links = [...document.querySelectorAll('.nav a')];
+  // Alte Anker der früheren Einzelseite (#installation …) auf die neuen Seiten weiterleiten
+  try {
+    const alt = JSON.parse(document.body.dataset.alt || '{}'), h = location.hash.slice(1);
+    if (h && alt[h]) { location.replace(alt[h]); return; }
+  } catch (_) {}
+  const links = [...document.querySelectorAll('.nav a')].filter(a => (a.getAttribute('href') || '').startsWith('#'));
   const abschnitte = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
     const io2 = new IntersectionObserver(es => es.forEach(e => {

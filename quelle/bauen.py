@@ -3,7 +3,7 @@
 EpiEye – Website bauen (statisch, für GitHub Pages unter epieye.app).
 
 Aufruf im Ordner dieses Skripts:  python bauen.py
-Erzeugt ../docs/ : index.html (Englisch), de/index.html (Deutsch), stil.css, signal.js, assets/, CNAME.
+Erzeugt ../docs/ : je Sprache Start, Funktionen, Installation, Meine Daten, Community, Sicherheit & FAQ (SEITEN), stil.css, Skripte, assets/, CNAME.
 Texte stehen unten in TEXTE['en'] und TEXTE['de'] – beide Sprachen immer gemeinsam ändern.
 Keine Cookies, kein Tracking, keine externen Schriften (DSGVO).
 """
@@ -47,7 +47,6 @@ TEXTE = {
   c_liste=['Read without an account – writing needs a free GitHub account (sign in right here).', 'Share measurements: in the phone app, Settings → About EpiEye → Export → “Anonym teilen” – without names, contacts and medications.', 'Values, studies and own measurements so far: forschung/MESSWERTE.md in the source code.'],
   c_laden='Show discussion', c_teilen='Share measurements on GitHub', c_fehler='The discussion could not be loaded. Please try again or open it on GitHub.',
   c_privat='Clicking loads the discussion from giscus.app and GitHub – they then see your IP address. Before that, nothing is loaded.',
-  nav=[('#funktionen','Features'),('#ablauf','How it works'),('#signale','Early signs'),('#kalibrierung','Calibration'),('#daten','Your data'),('#community','Community'),('#sicherheit','Safety'),('#installation','Install')],
   braue='Open source · Wear OS · Free',
   h1='Seizure alerts <em>on your wrist.</em>',
   lead='EpiEye watches for the rhythmic jerking of tonic-clonic seizures and for falls. If you can\'t cancel the countdown, it texts your location to the people you choose and calls them, one after another.',
@@ -136,7 +135,6 @@ TEXTE = {
   c_liste=['Lesen ohne Konto – schreiben mit einem kostenlosen GitHub-Konto (Anmeldung direkt hier).', 'Messwerte teilen: in der Handy-App Einstellungen → Über EpiEye → Messdaten exportieren → „Anonym teilen“ – ohne Namen, Kontakte und Medikamente.', 'Bisherige Werte, Studien und eigene Messungen: forschung/MESSWERTE.md im Quellcode.'],
   c_laden='Diskussion anzeigen', c_teilen='Messwerte auf GitHub teilen', c_fehler='Die Diskussion konnte nicht geladen werden. Bitte noch einmal versuchen oder auf GitHub öffnen.',
   c_privat='Beim Klick wird die Diskussion von giscus.app und GitHub geladen – diese sehen dann deine IP-Adresse. Vorher wird nichts geladen.',
-  nav=[('#funktionen','Funktionen'),('#ablauf','So funktioniert\'s'),('#signale','Frühe Zeichen'),('#kalibrierung','Kalibrierung'),('#daten','Deine Daten'),('#community','Community'),('#sicherheit','Sicherheit'),('#installation','Installation')],
   braue='Open Source · Wear OS · Kostenlos',
   h1='Anfallsalarm <em>am Handgelenk.</em>',
   lead='EpiEye achtet auf das rhythmische Zucken tonisch-klonischer Anfälle und auf Stürze. Kannst du den Countdown nicht abbrechen, schickt EpiEye deinen Standort per SMS an die Menschen deiner Wahl und ruft sie nacheinander an.',
@@ -219,6 +217,119 @@ TEXTE = {
  ),
 }
 
+# ---------- Seiten ----------
+# (Schlüssel, Ordner, Menü-Name) – „start“ ist die Startseite, das Logo führt dorthin
+SEITEN = {
+ 'en': [('start', '', 'Home'), ('funktionen', 'features/', 'Features'), ('installation', 'install/', 'Install'),
+        ('daten', 'daten/', 'My data'), ('community', 'community/', 'Community'), ('sicherheit', 'safety/', 'Safety & FAQ')],
+ 'de': [('start', '', 'Start'), ('funktionen', 'funktionen/', 'Funktionen'), ('installation', 'installation/', 'Installation'),
+        ('daten', 'daten/', 'Meine Daten'), ('community', 'community/', 'Community'), ('sicherheit', 'sicherheit/', 'Sicherheit & FAQ')],
+}
+SPRACH_ORDNER = {'en': '', 'de': 'de/'}
+META = {
+ 'en': dict(
+  funktionen=('Features – EpiEye', 'What EpiEye detects and how: jerking, falls, early signs, heart rate, learning from false alarms, calibration.'),
+  installation=('Install – EpiEye', 'Install EpiEye on a Wear OS watch and an Android phone, step by step.'),
+  community=('Community – EpiEye', 'Discuss EpiEye, share anonymous measurements and see the values and studies behind the detection.'),
+  sicherheit=('Safety & FAQ – EpiEye', 'Read before you rely on EpiEye: limits, privacy and frequently asked questions.'),
+  u_nr='Overview', u_h2='Everything in one place.', u_p='Pick what you need.',
+  kacheln=[('funktionen', 'welle', 'Features', 'Jerking, falls, early signs, heart rate, learning and calibration – how EpiEye decides.'),
+           ('installation', 'uhr', 'Install', 'Watch first, phone optional. Step by step, without a PC for updates.'),
+           ('daten', 'kalib', 'My data', 'Open your export in the browser: alarms, curves, learning library – nothing is uploaded.'),
+           ('community', 'sprache', 'Community', 'Ask, discuss, share anonymous measurements – and see the values behind the detection.'),
+           ('sicherheit', 'schild', 'Safety & FAQ', 'Limits of EpiEye, privacy and answers to common questions.')],
+  fo_nr='Research', fo_h2='Values, studies and own measurements.',
+  fo_p='Every number EpiEye uses, where it comes from: [M] measured, [S] study, [G] estimated. Kept in the source code and updated before each change. (Currently in German.)',
+  fo_quelle='Source: forschung/MESSWERTE.md',
+ ),
+ 'de': dict(
+  funktionen=('Funktionen – EpiEye', 'Was EpiEye erkennt und wie: Zucken, Stürze, frühe Zeichen, Puls, Lernen aus Fehlalarmen, Kalibrierung.'),
+  installation=('Installation – EpiEye', 'EpiEye auf einer Wear-OS-Uhr und einem Android-Handy installieren, Schritt für Schritt.'),
+  community=('Community – EpiEye', 'Über EpiEye diskutieren, anonyme Messwerte teilen und die Werte und Studien hinter der Erkennung sehen.'),
+  sicherheit=('Sicherheit & FAQ – EpiEye', 'Bitte lesen, bevor du dich auf EpiEye verlässt: Grenzen, Datenschutz und häufige Fragen.'),
+  u_nr='Überblick', u_h2='Alles an einem Ort.', u_p='Wähle, was du brauchst.',
+  kacheln=[('funktionen', 'welle', 'Funktionen', 'Zucken, Stürze, frühe Zeichen, Puls, Lernen und Kalibrierung – wie EpiEye entscheidet.'),
+           ('installation', 'uhr', 'Installation', 'Zuerst die Uhr, das Handy ist optional. Schritt für Schritt, Updates ohne PC.'),
+           ('daten', 'kalib', 'Meine Daten', 'Deinen Export im Browser ansehen: Alarme, Kurven, Lern-Bibliothek – nichts wird hochgeladen.'),
+           ('community', 'sprache', 'Community', 'Fragen, diskutieren, Messwerte anonym teilen – und die Werte hinter der Erkennung sehen.'),
+           ('sicherheit', 'schild', 'Sicherheit & FAQ', 'Grenzen von EpiEye, Datenschutz und Antworten auf häufige Fragen.')],
+  fo_nr='Forschung', fo_h2='Werte, Studien und eigene Messungen.',
+  fo_p='Jede Zahl, die EpiEye verwendet, mit ihrer Herkunft: [M] gemessen, [S] Studie, [G] geschätzt. Liegt im Quellcode und wird vor jeder Änderung nachgetragen.',
+  fo_quelle='Quelle: forschung/MESSWERTE.md',
+ ),
+}
+MESSWERTE = os.path.join(HIER, '..', '..', 'AndroidStudioProjects', 'EpiWatch', 'forschung', 'MESSWERTE.md')
+
+def ordner(sprache, schluessel):
+    return SPRACH_ORDNER[sprache] + dict((k, o) for k, o, _ in SEITEN[sprache])[schluessel]
+
+def zur_wurzel(sprache, schluessel):
+    """Relativer Weg von dieser Seite zur Website-Wurzel."""
+    return '../' * ordner(sprache, schluessel).count('/')
+
+def link(sprache, von, nach):
+    return zur_wurzel(sprache, von) + ordner(sprache, nach)
+
+def md_html(text):
+    """Kleines Markdown → HTML für MESSWERTE.md (Überschriften, Tabellen, Listen, Zitate, fett, Code, Links)."""
+    def inline(x):
+        x = html.escape(x, quote=False)
+        x = re.sub(r'`([^`]+)`', r'<code>\1</code>', x)
+        x = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', x)
+        x = re.sub(r'(https?://[^\s)<]+)', r'<a href="\1">\1</a>', x)
+        return x
+    aus, zeilen, i = [], text.splitlines(), 0
+    while i < len(zeilen):
+        z = zeilen[i]
+        if not z.strip() or z.strip() == '---': i += 1; continue
+        m = re.match(r'(#{1,4}) (.*)', z)
+        if m:
+            n = min(len(m.group(1)) + 1, 5)
+            if len(m.group(1)) > 1: aus.append(f'<h{n}>{inline(m.group(2))}</h{n}>')
+            i += 1; continue
+        if z.startswith('|'):
+            rows = []
+            while i < len(zeilen) and zeilen[i].startswith('|'):
+                zellen = [c.strip() for c in zeilen[i].strip().strip('|').split('|')]
+                if not all(re.fullmatch(r':?-+:?', c) for c in zellen): rows.append(zellen)
+                i += 1
+            kopf = ''.join(f'<th>{inline(c)}</th>' for c in rows[0])
+            koerper = ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r_) + '</tr>' for r_ in rows[1:])
+            aus.append(f'<div class="tabelle-wrap"><table class="tabelle"><thead><tr>{kopf}</tr></thead><tbody>{koerper}</tbody></table></div>')
+            continue
+        if z.startswith('- '):
+            punkte = []
+            while i < len(zeilen) and (zeilen[i].startswith('- ') or (zeilen[i].startswith('  ') and punkte)):
+                if zeilen[i].startswith('- '): punkte.append(zeilen[i][2:])
+                else: punkte[-1] += ' ' + zeilen[i].strip()
+                i += 1
+            aus.append('<ul>' + ''.join(f'<li>{inline(p)}</li>' for p in punkte) + '</ul>')
+            continue
+        if z.startswith('>'):
+            teile = []
+            while i < len(zeilen) and zeilen[i].startswith('>'):
+                teile.append(zeilen[i].lstrip('> ').strip()); i += 1
+            aus.append(f'<blockquote>{inline(" ".join(teile))}</blockquote>')
+            continue
+        teile = []
+        while i < len(zeilen) and zeilen[i].strip() and not re.match(r'(#|\||- |>|---)', zeilen[i]):
+            teile.append(zeilen[i].strip()); i += 1
+        aus.append(f'<p>{inline(" ".join(teile))}</p>')
+    return '\n'.join(aus)
+
+def kopf_html(sprache, seite_key, b):
+    """Kopfzeile für alle Seiten: Logo → Start, Menü, Sprachwechsel auf dieselbe Seite."""
+    aktiv = ' class="aktiv" aria-current="page"'
+    nav = ''.join(f'<a href="{link(sprache, seite_key, k)}"{aktiv if k == seite_key else ""}>{e(n)}</a>'
+                  for k, _, n in SEITEN[sprache] if k != 'start')
+    andere = 'de' if sprache == 'en' else 'en'
+    anders_url = zur_wurzel(sprache, seite_key) + ordner(andere, seite_key)
+    return f"""<header class="kopf"><div class="wrap">
+  <a class="marke" href="{link(sprache, seite_key, 'start')}"><img src="{b}assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
+  <nav class="nav" aria-label="Main">{nav}</nav>
+  <a class="sprache" href="{anders_url or './'}" lang="{andere}">{andere.upper()}</a>
+</div></header>"""
+
 def e(s):
     return html.escape(s, quote=True)
 
@@ -293,9 +404,7 @@ DATEN = {
 
 def seite_daten(sprache):
     t = DATEN[sprache]
-    b = '../' if sprache == 'en' else '../../'
-    heim = b if sprache == 'en' else '../'
-    anders = ('../de/daten/', 'DE') if sprache == 'en' else ('../../daten/', 'EN')
+    b = zur_wurzel(sprache, 'daten')
     js = e(json.dumps(t['js'], ensure_ascii=False))
     return f"""<!doctype html>
 <html lang="{sprache}">
@@ -310,11 +419,7 @@ def seite_daten(sprache):
 <link rel="stylesheet" href="{b}stil.css">
 </head>
 <body data-daten="{js}">
-<header class="kopf"><div class="wrap">
-  <a class="marke" href="{heim}"><img src="{b}assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
-  <nav class="nav" aria-label="Main"><a href="{heim}">{e(t['zurueck'])}</a></nav>
-  <a class="sprache" href="{anders[0]}" lang="{anders[1].lower()}">{anders[1]}</a>
-</div></header>
+{kopf_html(sprache, 'daten', b)}
 <main class="daten-seite"><div class="wrap">
   <div class="abschnitt-kopf"><div class="nr">EpiEye</div><h1>{e(t['h1'])}</h1><p>{t['lead']}</p></div>
   <p class="privat">🔒 {e(t['privat'])}</p>
@@ -324,13 +429,15 @@ def seite_daten(sprache):
   <div id="ausgabe"></div>
 </div></main>
 <script src="{b}daten.js" defer></script>
+<script src="{b}effekte.js" defer></script>
 </body>
 </html>
 """
 
-def seite(t):
-    b = t['basis']
-    nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in t['nav'])
+def seite(t, sprache, seite_key):
+    """Eine Seite der Website. Texte aus TEXTE[sprache], Seiten-Texte aus META[sprache]."""
+    b = zur_wurzel(sprache, seite_key)
+    m = META[sprache]
     karten = ''.join(
         f'<article class="karte reveal"><div class="symbol">{sym(s)}</div><h3>{e(h)}</h3><p>{e(p)}</p><div class="daten">{e(d)}</div></article>'
         for s, h, p, d in t['karten'])
@@ -350,33 +457,8 @@ def seite(t):
     labels = e(__import__('json').dumps(t['mon_labels'], ensure_ascii=False))
     kopie = e(__import__('json').dumps(t['kopie'], ensure_ascii=False))
     ue = t['uhr_e']
-    return f'''<!doctype html>
-<html lang="{t['lang']}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{e(t['titel'])}</title>
-<meta name="description" content="{e(t['beschreibung'])}">
-<meta name="theme-color" content="#0a0816">
-<meta property="og:title" content="{e(t['titel'])}">
-<meta property="og:description" content="{e(t['beschreibung'])}">
-<meta property="og:image" content="https://{DOMAIN}/assets/logo.png">
-<link rel="icon" href="{b}assets/favicon.png">
-<link rel="apple-touch-icon" href="{b}assets/icon-192.png">
-<link rel="alternate" hreflang="en" href="https://{DOMAIN}/">
-<link rel="alternate" hreflang="de" href="https://{DOMAIN}/de/">
-<link rel="stylesheet" href="{b}stil.css">
-</head>
-<body data-texte="{kopie}">
-<div class="fortschritt" aria-hidden="true"></div>
-<header class="kopf"><div class="wrap">
-  <a class="marke" href="#top"><img src="{b}assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
-  <nav class="nav" aria-label="Main">{nav}</nav>
-  <a class="sprache" href="{t['anderes_url']}" lang="{t['anderes'].lower()}">{t['anderes']}</a>
-</div></header>
-
-<main id="top">
-<section class="hero"><div class="wrap">
+    teile = {}
+    teile['hero'] = f'''<section class="hero"><div class="wrap">
   <div>
     <div class="augenbraue">{e(t['braue'])}</div>
     <h1>{t['h1']}</h1>
@@ -396,8 +478,8 @@ def seite(t):
     <span class="etikett e1">{e(ue[0])}</span><span class="etikett e2">{e(ue[1])}</span><span class="etikett e3">{e(ue[2])}</span>
   </div>
 </div></section>
-
-<section id="monitor"><div class="wrap">
+'''
+    teile['monitor'] = f'''<section id="monitor"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['mon_nr'])}</div><h2>{e(t['mon_h2'])}</h2><p>{e(t['mon_p'])}</p></div>
   <div class="monitor reveal" data-labels="{labels}">
     <div class="monitor-kopf">
@@ -408,35 +490,35 @@ def seite(t):
     <div class="monitor-fuss">{e(t['mon_fuss'])}</div>
   </div>
 </div></section>
-
-<section id="funktionen"><div class="wrap">
+'''
+    teile['funktionen'] = f'''<section id="funktionen"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['f_nr'])}</div><h2>{e(t['f_h2'])}</h2><p>{e(t['f_p'])}</p></div>
   <div class="raster">{karten}</div>
 </div></section>
-
-<section id="ablauf"><div class="wrap">
+'''
+    teile['ablauf'] = f'''<section id="ablauf"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['a_nr'])}</div><h2>{e(t['a_h2'])}</h2><p>{e(t['a_p'])}</p></div>
   <div class="ablauf">{schritte}</div>
 </div></section>
-
-<section id="signale"><div class="wrap">
+'''
+    teile['signale'] = f'''<section id="signale"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['sg_nr'])}</div><h2>{e(t['sg_h2'])}</h2><p>{e(t['sg_p'])}</p></div>
   <div class="raster">{sg_karten}</div>
 </div></section>
-
-<section id="kalibrierung"><div class="wrap">
+'''
+    teile['kalibrierung'] = f'''<section id="kalibrierung"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['kb_nr'])}</div><h2>{e(t['kb_h2'])}</h2><p>{e(t['kb_p'])}</p></div>
   <div class="raster">{kb_karten}</div>
 </div></section>
-
-<section id="daten"><div class="wrap">
+'''
+    teile['daten'] = f'''<section id="daten"><div class="wrap">
   <div class="band reveal">
     <div><div class="abschnitt-kopf" style="margin:0"><div class="nr">{e(t['d_nr'])}</div><h2>{e(t['d_h2'])}</h2><p>{e(t['d_p'])}</p></div><ul>{dliste}</ul></div>
-    <a class="datei" href="daten/"><span class="etikett-bald">{e(t['d_bald'])}</span><b>{e(t['d_datei'])}</b>{e(t['d_datei2'])}</a>
+    <a class="datei" href="{link(sprache, seite_key, 'daten')}"><span class="etikett-bald">{e(t['d_bald'])}</span><b>{e(t['d_datei'])}</b>{e(t['d_datei2'])}</a>
   </div>
 </div></section>
-
-<section id="community"><div class="wrap">
+'''
+    teile['community'] = f'''<section id="community"><div class="wrap">
   <div class="band reveal">
     <div><div class="abschnitt-kopf" style="margin:0"><div class="nr">{e(t['c_nr'])}</div><h2>{e(t['c_h2'])}</h2><p>{e(t['c_p'])}</p></div>
       <ul>{''.join(f'<li>{e(x)}</li>' for x in t['c_liste'])}</ul></div>
@@ -448,15 +530,15 @@ def seite(t):
   </div>
   <div id="community-giscus" class="community-giscus"></div>
 </div></section>
-
-<section id="sicherheit"><div class="wrap">
+'''
+    teile['sicherheit'] = f'''<section id="sicherheit"><div class="wrap">
   <div class="sicher reveal">
     <div class="abschnitt-kopf"><div class="nr" style="color:var(--warn)">{e(t['s_nr'])}</div><h2>{e(t['s_h2'])}</h2></div>
     <ul>{sliste}</ul>
   </div>
 </div></section>
-
-<section id="installation"><div class="wrap">
+'''
+    teile['installation'] = f'''<section id="installation"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['i_nr'])}</div><h2>{e(t['i_h2'])}</h2><p>{e(t['i_p'])}</p></div>
   <div class="zwei reveal">
     <div><ol class="install">{inst}</ol>
@@ -464,21 +546,78 @@ def seite(t):
     <div><table class="tabelle">{tab}</table></div>
   </div>
 </div></section>
-
-<section id="faq"><div class="wrap">
+'''
+    teile['faq'] = f'''<section id="faq"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['faq_nr'])}</div><h2>{e(t['faq_h2'])}</h2></div>
   {faq}
 </div></section>
-</main>
+'''
+    kacheln = ''.join(
+        f'<a class="karte kachel reveal" href="{link(sprache, seite_key, k)}"><div class="symbol">{sym(sy)}</div><h3>{e(h)}</h3><p>{e(p)}</p><div class="daten">→</div></a>'
+        for k, sy, h, p in m['kacheln'])
+    teile['ueberblick'] = f'''<section id="ueberblick"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(m['u_nr'])}</div><h2>{e(m['u_h2'])}</h2><p>{e(m['u_p'])}</p></div>
+  <div class="raster">{kacheln}</div>
+</div></section>
+'''
+    forschung = ''
+    if seite_key == 'community':
+        try:
+            text = open(MESSWERTE, encoding='utf-8').read()
+            forschung = md_html(text.split('\n', 1)[1] if text.startswith('# ') else text)
+        except OSError:
+            forschung = ''
+    teile['forschung'] = f'''<section id="forschung"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(m['fo_nr'])}</div><h2>{e(m['fo_h2'])}</h2><p>{e(m['fo_p'])}</p></div>
+  <div class="forschung">{forschung}<p class="quelle"><a href="{REPO}/blob/main/forschung/MESSWERTE.md">{e(m['fo_quelle'])}</a></p></div>
+</div></section>
+'''
+    aufbau = dict(
+        start=['hero', 'monitor', 'ueberblick'],
+        funktionen=['funktionen', 'ablauf', 'signale', 'kalibrierung'],
+        installation=['installation'],
+        community=['community', 'forschung'],
+        sicherheit=['sicherheit', 'daten', 'faq'],
+    )[seite_key]
+    inhalt = ''.join(teile[x] for x in aufbau)
+    titel, beschreibung = (t['titel'], t['beschreibung']) if seite_key == 'start' else m[seite_key]
+    skripte = (f'<script src="{b}signal.js" defer></script>\n' if seite_key == 'start' else '') + \
+        f'<script src="{b}effekte.js" defer></script>\n' + \
+        (f'<script src="{b}community.js" defer></script>\n' if seite_key == 'community' else '')
+    # Alte Anker (#installation …) der früheren Einzelseite → neue Seiten
+    alt_anker = {a: link(sprache, 'start', z) for a, z in [('funktionen', 'funktionen'), ('ablauf', 'funktionen'), ('signale', 'funktionen'),
+        ('kalibrierung', 'funktionen'), ('installation', 'installation'), ('sicherheit', 'sicherheit'), ('faq', 'sicherheit'),
+        ('daten', 'sicherheit'), ('community', 'community')]} if seite_key == 'start' else {}
+    alt_json = e(json.dumps(alt_anker))
+    return f'''<!doctype html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(titel)}</title>
+<meta name="description" content="{e(beschreibung)}">
+<meta name="theme-color" content="#0a0816">
+<meta property="og:title" content="{e(titel)}">
+<meta property="og:description" content="{e(beschreibung)}">
+<meta property="og:image" content="https://{DOMAIN}/assets/logo.png">
+<link rel="icon" href="{b}assets/favicon.png">
+<link rel="apple-touch-icon" href="{b}assets/icon-192.png">
+<link rel="alternate" hreflang="en" href="https://{DOMAIN}/{ordner('en', seite_key)}">
+<link rel="alternate" hreflang="de" href="https://{DOMAIN}/{ordner('de', seite_key)}">
+<link rel="stylesheet" href="{b}stil.css">
+</head>
+<body data-texte="{kopie}" data-alt="{alt_json}">
+<div class="fortschritt" aria-hidden="true"></div>
+{kopf_html(sprache, seite_key, b)}
+
+<main id="top" class="seite-{seite_key}">
+{inhalt}</main>
 
 <footer><div class="wrap">
   <div><h4>{e(t['fuss_h'])}</h4><p>{e(t['fuss_p'])}</p><p>{t['quelle_p']}</p></div>
   <div><h4>{e(t['ds_h'])}</h4><p>{e(t['ds_p'])}</p></div>
 </div></footer>
-<script src="{b}signal.js" defer></script>
-<script src="{b}effekte.js" defer></script>
-<script src="{b}community.js" defer></script>
-</body>
+{skripte}</body>
 </html>
 '''
 
@@ -487,20 +626,19 @@ def main():
     shutil.copytree(os.path.join(HIER, 'assets'), os.path.join(ZIEL, 'assets'), dirs_exist_ok=True)
     for f in ('stil.css', 'signal.js', 'effekte.js', 'daten.js', 'community.js'):
         shutil.copy(os.path.join(HIER, f), ZIEL)
-    open(os.path.join(ZIEL, 'index.html'), 'w', encoding='utf-8').write(extern_neues_fenster(seite(TEXTE['en'])))
-    open(os.path.join(ZIEL, 'de', 'index.html'), 'w', encoding='utf-8').write(extern_neues_fenster(seite(TEXTE['de'])))
-    os.makedirs(os.path.join(ZIEL, 'daten'), exist_ok=True)
-    os.makedirs(os.path.join(ZIEL, 'de', 'daten'), exist_ok=True)
-    open(os.path.join(ZIEL, 'daten', 'index.html'), 'w', encoding='utf-8').write(seite_daten('en'))
-    open(os.path.join(ZIEL, 'de', 'daten', 'index.html'), 'w', encoding='utf-8').write(seite_daten('de'))
+    for sprache in ('en', 'de'):
+        for k, o, _ in SEITEN[sprache]:
+            pfad = os.path.join(ZIEL, ordner(sprache, k))
+            os.makedirs(pfad, exist_ok=True)
+            inhalt = seite_daten(sprache) if k == 'daten' else extern_neues_fenster(seite(TEXTE[sprache], sprache, k))
+            open(os.path.join(pfad, 'index.html'), 'w', encoding='utf-8').write(inhalt)
     open(os.path.join(ZIEL, 'CNAME'), 'w').write(DOMAIN + '\n')
     # Suchmaschinen: alles erlaubt, Sitemap mit beiden Sprachen
     open(os.path.join(ZIEL, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')
     open(os.path.join(ZIEL, 'sitemap.xml'), 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>https://{DOMAIN}/</loc></url>\n'
-        f'  <url><loc>https://{DOMAIN}/de/</loc></url>\n'
+        + ''.join(f'  <url><loc>https://{DOMAIN}/{ordner(sp, k)}</loc></url>\n' for sp in ('en', 'de') for k, _, _ in SEITEN[sp]) +
         '</urlset>\n')
     print('Website gebaut in', os.path.abspath(ZIEL))
 

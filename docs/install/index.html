@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Install – EpiEye</title>
+<meta name="description" content="Install EpiEye on a Wear OS watch and an Android phone, step by step.">
+<meta name="theme-color" content="#0a0816">
+<meta property="og:title" content="Install – EpiEye">
+<meta property="og:description" content="Install EpiEye on a Wear OS watch and an Android phone, step by step.">
+<meta property="og:image" content="https://epieye.app/assets/logo.png">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="alternate" hreflang="en" href="https://epieye.app/install/">
+<link rel="alternate" hreflang="de" href="https://epieye.app/de/installation/">
+<link rel="stylesheet" href="../stil.css">
+</head>
+<body data-texte="{&quot;kopieren&quot;: &quot;Copy&quot;, &quot;kopiert&quot;: &quot;Copied ✓&quot;, &quot;markiert&quot;: &quot;Selected – press Ctrl+C&quot;}" data-alt="{}">
+<div class="fortschritt" aria-hidden="true"></div>
+<header class="kopf"><div class="wrap">
+  <a class="marke" href="../"><img src="../assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
+  <nav class="nav" aria-label="Main"><a href="../features/">Features</a><a href="../install/" class="aktiv" aria-current="page">Install</a><a href="../daten/">My data</a><a href="../community/">Community</a><a href="../safety/">Safety &amp; FAQ</a></nav>
+  <a class="sprache" href="../de/installation/" lang="de">DE</a>
+</div></header>
+
+<main id="top" class="seite-installation">
+<section id="installation"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">Install</div><h2>Watch first, phone optional.</h2><p>EpiEye is not in Google Play. You install it yourself from the GitHub release – once, with wireless debugging.</p></div>
+  <div class="zwei reveal">
+    <div><ol class="install"><li>Download both APK files from the same <a href="https://github.com/TurgayTurk/epieye/releases" target="_blank" rel="noopener">GitHub release</a>.</li><li>On the watch: Settings › About watch › Software › tap <i>Software version</i> until developer options appear.</li><li>Turn on <i>ADB debugging</i> and <i>Wireless debugging</i> (watch and PC/phone on the same Wi-Fi).</li><li>Install with <code>adb install</code> from a PC, or with a Wear OS installer app on your phone.</li><li>Set the deep-sleep exemption: <code>adb shell dumpsys deviceidle whitelist +io.github.turgayturk.epieye</code></li><li>Install the phone app (optional) and open EpiEye on the watch.</li></ol>
+      <div class="install-hinweis"><b>Android warns you – that is normal</b><p>Apps from outside Google Play trigger a few warnings when you install them on the phone: first you allow your browser to install apps, then Play Protect offers to scan the unknown app, then you confirm “Install”. Afterwards, turn the permission off again: Settings › Apps › your browser › Install unknown apps › off.</p></div></div>
+    <div><table class="tabelle"><tr><td>Watch</td><td>Wear OS 3 or newer (Android 11+). Developed and tested on a Samsung Galaxy Watch Ultra 2.</td></tr><tr><td>Phone (optional)</td><td>Android 11 or newer. Call detection needs Android 13+.</td></tr><tr><td>Price</td><td>Free. No ads, no in-app purchases, no data collection.</td></tr><tr><td>License</td><td>GNU GPL v3 – free software, without any warranty.</td></tr></table></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><h4>EpiEye</h4><p>Free and open-source seizure alerts for Wear OS. © 2026 Turgay Türk. Licensed under the GNU GPL v3, without any warranty.</p><p>Code, releases and issues on <a href="https://github.com/TurgayTurk/epieye" target="_blank" rel="noopener">GitHub</a>.</p></div>
+  <div><h4>Privacy on this website</h4><p>This website uses no cookies, no analytics and no external fonts. It is hosted on GitHub Pages; GitHub processes your IP address to deliver the pages (see GitHub&#x27;s privacy statement). The community discussion is only loaded from giscus.app and GitHub when you click “Show discussion”.</p></div>
+</div></footer>
+<script src="../effekte.js" defer></script>
+</body>
+</html>

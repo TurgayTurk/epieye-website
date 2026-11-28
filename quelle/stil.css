@@ -339,3 +339,25 @@ details.ereignis summary small{font:12px var(--t-mono);color:var(--leise);margin
 .community-knoepfe button.knopf{cursor:pointer;font:inherit}
 .community-giscus{margin-top:24px}
 .community-giscus:empty{display:none}
+
+/* Startseite: Kacheln zu den Seiten */
+a.kachel{text-decoration:none;color:inherit;display:block}
+a.kachel .daten{font-size:20px}
+a.kachel:hover h3{color:var(--violett)}
+/* Seiten ohne Hero: Abstand unter der Kopfzeile */
+main:not(.seite-start) > section:first-child{padding-top:120px}
+/* Forschung (aus MESSWERTE.md) */
+.forschung{max-width:900px}
+.forschung h2,.forschung h3,.forschung h4,.forschung h5{margin:28px 0 10px}
+.forschung p,.forschung li{color:var(--leise);line-height:1.6}
+.forschung blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--warn);background:rgba(255,176,87,.06);color:var(--fg)}
+.forschung .tabelle{margin:12px 0;font-size:14px}
+.forschung .quelle{margin-top:24px;font-size:14px}
+
+@media (max-width:820px){
+  .kopf .wrap{flex-wrap:wrap;gap:4px 12px}
+  .nav{display:flex;order:3;width:100%;margin:0 -10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap;font-size:13px}
+  main:not(.seite-start) > section:first-child{padding-top:72px}
+}
