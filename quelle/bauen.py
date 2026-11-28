@@ -7,7 +7,7 @@ Erzeugt ../docs/ : index.html (Englisch), de/index.html (Deutsch), stil.css, sig
 Texte stehen unten in TEXTE['en'] und TEXTE['de'] – beide Sprachen immer gemeinsam ändern.
 Keine Cookies, kein Tracking, keine externen Schriften (DSGVO).
 """
-import html, os, re, shutil
+import html, json, os, re, shutil
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ZIEL = os.path.join(HIER, '..', 'docs')
@@ -89,7 +89,7 @@ TEXTE = {
   d_nr='Your data', d_h2='Your data never leaves your devices.',
   d_p='EpiEye has no accounts and no server. Measurements, the history and what the app has learned stay on your watch and phone.',
   d_liste=['No account, no cloud, no tracking','Export your data as a file whenever you want','View it on this website – the file is read only in your browser and never uploaded','Restore your learning profiles on a new watch'],
-  d_datei='Drop your EpiEye export here', d_datei2='Read locally in your browser · nothing is uploaded', d_bald='coming soon',
+  d_datei='Open “My data”', d_datei2='Drop your export or backup · read locally in your browser · nothing is uploaded', d_bald='new',
   s_nr='Safety', s_h2='Please read before you rely on EpiEye.',
   s_liste=['EpiEye is a private, free project and <b>not a medical device</b>. It is not certified and not clinically tested.',
     'It can <b>miss seizures</b> and raise <b>false alarms</b>. Seizures with little movement (e.g. absences) are usually not detected.',
@@ -173,7 +173,7 @@ TEXTE = {
   d_nr='Deine Daten', d_h2='Deine Daten verlassen nie deine Geräte.',
   d_p='EpiEye hat keine Konten und keinen Server. Messwerte, Verlauf und das, was die App gelernt hat, bleiben auf deiner Uhr und deinem Handy.',
   d_liste=['Kein Konto, keine Cloud, kein Tracking','Exportiere deine Daten jederzeit als Datei','Sieh sie dir auf dieser Website an – die Datei wird nur in deinem Browser gelesen und nie hochgeladen','Stelle deine Lernprofile auf einer neuen Uhr wieder her'],
-  d_datei='EpiEye-Export hier ablegen', d_datei2='Wird nur in deinem Browser gelesen · nichts wird hochgeladen', d_bald='bald',
+  d_datei='„Meine Daten“ öffnen', d_datei2='Export oder Sicherung ablegen · wird nur im Browser gelesen · nichts wird hochgeladen', d_bald='neu',
   s_nr='Sicherheit', s_h2='Bitte lies das, bevor du dich auf EpiEye verlässt.',
   s_liste=['EpiEye ist ein privates, kostenloses Projekt und <b>kein Medizinprodukt</b>. Es ist nicht zertifiziert und nicht klinisch geprüft.',
     'Die App kann <b>Anfälle übersehen</b> und <b>Fehlalarme</b> auslösen. Anfälle mit wenig Bewegung (z. B. Absencen) erkennt sie meist nicht.',
@@ -217,6 +217,106 @@ def extern_neues_fenster(h):
     return re.sub(r'<a ([^>]*?)href="(https?://[^"]+)"',
                   lambda m: m.group(0) if m.group(2).endswith('.apk') or 'target=' in m.group(1)
                   else f'<a {m.group(1)}href="{m.group(2)}" target="_blank" rel="noopener"', h)
+
+
+# ---------- Seite „Meine Daten“ (/daten/, /de/daten/) – liest Export/Sicherung nur im Browser ----------
+DATEN = {
+ 'en': dict(
+  titel='My data – EpiEye', h1='My data', beschreibung='View your EpiEye export or backup – read only in your browser, never uploaded.',
+  lead='Open the file from the phone app (Settings › About EpiEye): <b>“Export measurement data”</b> (ZIP – alarms, curves, learning, settings) or <b>“Save as file”</b> (backup – settings and learning).',
+  privat='The file is read only in this browser. Nothing is uploaded, nothing is stored – close the tab and it is gone.',
+  ablage='Drop your file here', ablage2='or tap to choose · .zip or .json', zurueck='‹ Back to EpiEye',
+  js=dict(locale='en-GB', komma='.', liest='Reading …', gelesen='Read: {0}', fehler='Could not read the file: {0}',
+    keinZip='not a ZIP file', keineDatei='not an EpiEye export or backup', browserAlt='this browser cannot unpack ZIP files – please use a current Chrome, Edge, Firefox or Safari',
+    leer='The file contains no data to show.', uebersicht='Overview', zeitraum='period', alarme='alarms', verdachtOhne='suspicions without alarm',
+    stuerze='falls', notrufe='emergency calls', fehlalarme='false alarms (cancelled or named)', jeTag='Per day',
+    alarm='Alarm', sturz='Fall', verdacht='Suspicion', ereignisse='Events', keineEreignisse='No events in the history.',
+    ereignisseHinweis='Tap an event to see strength and rhythm from 30 s before to 60 s after.',
+    ereignisseHinweisOhne='Tap an event to see its measurements.',
+    notruf='emergency call', abgebrochen='cancelled', sms='{0} SMS ✓', angenommen='answered ✓', entwarnung='all clear', benannt='named: {0}',
+    dochAnfall='It was a seizure', unbenannt='not named yet', messKurz='strength {0} · {1} Hz · {2} s', aufprallKurz='impact {0} g', aufprall='Impact {0} g (threshold {1} g)',
+    staerke='Strength (average of 5 s)', staerkeKurz='Strength', rhythmus='Rhythm', grenze='threshold', zuckGrenze='jerks from', hzAb='rhythm from',
+    legStaerke='strength', legSpitzen='strongest jolt per second', keineKurve='No measurements stored for this event.',
+    bibliothek='Learning library', bibliothekHinweis='Examples the watch compares a suspicion with. Everyday movements close to a seizure (⚠) never hold an alarm back.',
+    aktivitaet='Activity', beispiele='Examples', spitzigkeit='Peakiness', anfallAehnlich='Similarity to seizure', istAnfall='seizure example',
+    nahAnfall='{0} close to a seizure', anfall='Seizure', qF='false alarm', qK='recorded', qN='added later', qS='pre-installed',
+    einstellungen='Settings', einstHinweis='Read-only view. Change settings in the app.', kontakte='Emergency contacts', medikamente='Medication',
+    werte='Detection and alarm', kalibrierung='Last seizure calibration', keine='none', taeglich='daily',
+    tageKurz=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], hinweise=['','fasting','with food','after food'],
+    arten={'tk':'tonic-clonic','fm':'focal motor','fb':'focal impaired awareness','hk':'hyperkinetic','at':'atonic/tonic','ab':'absence','my':'myoclonic'},
+    an='on', aus='off', kalibriert='calibrated', standard='default',
+    wName='Name in SMS', wArten='Seizure types', wErkennung='Main rule', wErkennungText='strength from {0} · {1}–{2} Hz · alarm after {3} s',
+    wZucken='Jerk detection', wZuckenText='from {0} · {1}–{2} Hz · peakiness from {3}', wCountdown='Countdown', wKlingeln='Ring time',
+    wAlle='Notify', wAlleJa='all contacts', wAlleNein='until someone answers', wUeberHandy='Emergency call via phone', wSchritte='Steps as filter',
+    wLernen='Learn from examples', wSturz='Fall detection', wSturzText='from {0} g · {1}', wPuls='Measure heart rate continuously'),
+ ),
+ 'de': dict(
+  titel='Meine Daten – EpiEye', h1='Meine Daten', beschreibung='Deinen EpiEye-Export oder deine Sicherung ansehen – wird nur im Browser gelesen, nie hochgeladen.',
+  lead='Öffne die Datei aus der Handy-App (Einstellungen › Über EpiEye): <b>„Messdaten exportieren“</b> (ZIP – Alarme, Kurven, Lernen, Einstellungen) oder <b>„Als Datei sichern“</b> (Sicherung – Einstellungen und Lernen).',
+  privat='Die Datei wird nur in diesem Browser gelesen. Nichts wird hochgeladen, nichts gespeichert – Tab schließen, und sie ist weg.',
+  ablage='Datei hier ablegen', ablage2='oder antippen und auswählen · .zip oder .json', zurueck='‹ Zurück zu EpiEye',
+  js=dict(locale='de-DE', komma=',', liest='Lese …', gelesen='Gelesen: {0}', fehler='Datei nicht lesbar: {0}',
+    keinZip='keine ZIP-Datei', keineDatei='kein EpiEye-Export und keine Sicherung', browserAlt='dieser Browser kann keine ZIP-Dateien entpacken – bitte einen aktuellen Chrome, Edge, Firefox oder Safari nutzen',
+    leer='Die Datei enthält nichts zum Anzeigen.', uebersicht='Übersicht', zeitraum='Zeitraum', alarme='Alarme', verdachtOhne='Verdacht ohne Alarm',
+    stuerze='Stürze', notrufe='Notrufe', fehlalarme='Fehlalarme (abgebrochen oder benannt)', jeTag='Je Tag',
+    alarm='Alarm', sturz='Sturz', verdacht='Verdacht', ereignisse='Ereignisse', keineEreignisse='Keine Ereignisse im Verlauf.',
+    ereignisseHinweis='Antippen zeigt Stärke und Rhythmus von 30 s davor bis 60 s danach.',
+    ereignisseHinweisOhne='Antippen zeigt die Messwerte.',
+    notruf='Notruf', abgebrochen='abgebrochen', sms='{0} SMS ✓', angenommen='angenommen ✓', entwarnung='Entwarnung', benannt='benannt: {0}',
+    dochAnfall='Doch ein Anfall', unbenannt='noch nicht benannt', messKurz='Stärke {0} · {1} Hz · {2} s', aufprallKurz='Aufprall {0} g', aufprall='Aufprall {0} g (Grenze {1} g)',
+    staerke='Stärke (Ø 5 s)', staerkeKurz='Stärke', rhythmus='Rhythmus', grenze='Grenze', zuckGrenze='Zucken ab', hzAb='Rhythmus ab',
+    legStaerke='Stärke', legSpitzen='stärkster Stoß je Sekunde', keineKurve='Für dieses Ereignis sind keine Messwerte gespeichert.',
+    bibliothek='Lern-Bibliothek', bibliothekHinweis='Beispiele, mit denen die Uhr einen Verdacht vergleicht. Alltagsbewegungen nah an einem Anfall (⚠) halten einen Alarm nie zurück.',
+    aktivitaet='Aktivität', beispiele='Beispiele', spitzigkeit='Spitzigkeit', anfallAehnlich='Anfall-Ähnlichkeit', istAnfall='Anfall-Beispiel',
+    nahAnfall='{0} nah am Anfall', anfall='Anfall', qF='Fehlalarm', qK='aufgenommen', qN='nachgetragen', qS='vorinstalliert',
+    einstellungen='Einstellungen', einstHinweis='Nur zum Ansehen. Ändern geht in der App.', kontakte='Notfallkontakte', medikamente='Medikamente',
+    werte='Erkennung und Alarm', kalibrierung='Letzte Anfall-Kalibrierung', keine='keine', taeglich='täglich',
+    tageKurz=['Mo','Di','Mi','Do','Fr','Sa','So'], hinweise=['','nüchtern','zum Essen','nach dem Essen'],
+    arten={'tk':'tonisch-klonisch','fm':'fokal motorisch','fb':'fokal mit Bewusstseinsstörung','hk':'hyperkinetisch','at':'atonisch/tonisch','ab':'Absence','my':'myoklonisch'},
+    an='an', aus='aus', kalibriert='kalibriert', standard='Standard',
+    wName='Name in der SMS', wArten='Anfallsarten', wErkennung='Hauptregel', wErkennungText='Stärke ab {0} · {1}–{2} Hz · Alarm nach {3} s',
+    wZucken='Zuck-Erkennung', wZuckenText='ab {0} · {1}–{2} Hz · Spitzigkeit ab {3}', wCountdown='Countdown', wKlingeln='Klingeldauer',
+    wAlle='Benachrichtigen', wAlleJa='alle Kontakte', wAlleNein='bis jemand abnimmt', wUeberHandy='Notruf über das Handy', wSchritte='Schritte als Filter',
+    wLernen='Aus Beispielen lernen', wSturz='Sturzerkennung', wSturzText='ab {0} g · {1}', wPuls='Puls dauerhaft messen'),
+ ),
+}
+
+def seite_daten(sprache):
+    t = DATEN[sprache]
+    b = '../' if sprache == 'en' else '../../'
+    heim = b if sprache == 'en' else '../'
+    anders = ('../de/daten/', 'DE') if sprache == 'en' else ('../../daten/', 'EN')
+    js = e(json.dumps(t['js'], ensure_ascii=False))
+    return f"""<!doctype html>
+<html lang="{sprache}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(t['titel'])}</title>
+<meta name="description" content="{e(t['beschreibung'])}">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0816">
+<link rel="icon" href="{b}assets/favicon.png">
+<link rel="stylesheet" href="{b}stil.css">
+</head>
+<body data-daten="{js}">
+<header class="kopf"><div class="wrap">
+  <a class="marke" href="{heim}"><img src="{b}assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
+  <nav class="nav" aria-label="Main"><a href="{heim}">{e(t['zurueck'])}</a></nav>
+  <a class="sprache" href="{anders[0]}" lang="{anders[1].lower()}">{anders[1]}</a>
+</div></header>
+<main class="daten-seite"><div class="wrap">
+  <div class="abschnitt-kopf"><div class="nr">EpiEye</div><h1>{e(t['h1'])}</h1><p>{t['lead']}</p></div>
+  <p class="privat">🔒 {e(t['privat'])}</p>
+  <label id="ablage" class="datei ablage"><input id="datei" type="file" accept=".zip,.json,application/zip,application/json" hidden>
+    <b>{e(t['ablage'])}</b>{e(t['ablage2'])}</label>
+  <p id="meldung" class="meldung" role="status"></p>
+  <div id="ausgabe"></div>
+</div></main>
+<script src="{b}daten.js" defer></script>
+</body>
+</html>
+"""
 
 def seite(t):
     b = t['basis']
@@ -322,7 +422,7 @@ def seite(t):
 <section id="daten"><div class="wrap">
   <div class="band reveal">
     <div><div class="abschnitt-kopf" style="margin:0"><div class="nr">{e(t['d_nr'])}</div><h2>{e(t['d_h2'])}</h2><p>{e(t['d_p'])}</p></div><ul>{dliste}</ul></div>
-    <div class="datei"><span class="etikett-bald">{e(t['d_bald'])}</span><b>{e(t['d_datei'])}</b>{e(t['d_datei2'])}</div>
+    <a class="datei" href="daten/"><span class="etikett-bald">{e(t['d_bald'])}</span><b>{e(t['d_datei'])}</b>{e(t['d_datei2'])}</a>
   </div>
 </div></section>
 
@@ -361,10 +461,14 @@ def seite(t):
 def main():
     os.makedirs(os.path.join(ZIEL, 'de'), exist_ok=True)
     shutil.copytree(os.path.join(HIER, 'assets'), os.path.join(ZIEL, 'assets'), dirs_exist_ok=True)
-    for f in ('stil.css', 'signal.js', 'effekte.js'):
+    for f in ('stil.css', 'signal.js', 'effekte.js', 'daten.js'):
         shutil.copy(os.path.join(HIER, f), ZIEL)
     open(os.path.join(ZIEL, 'index.html'), 'w', encoding='utf-8').write(extern_neues_fenster(seite(TEXTE['en'])))
     open(os.path.join(ZIEL, 'de', 'index.html'), 'w', encoding='utf-8').write(extern_neues_fenster(seite(TEXTE['de'])))
+    os.makedirs(os.path.join(ZIEL, 'daten'), exist_ok=True)
+    os.makedirs(os.path.join(ZIEL, 'de', 'daten'), exist_ok=True)
+    open(os.path.join(ZIEL, 'daten', 'index.html'), 'w', encoding='utf-8').write(seite_daten('en'))
+    open(os.path.join(ZIEL, 'de', 'daten', 'index.html'), 'w', encoding='utf-8').write(seite_daten('de'))
     open(os.path.join(ZIEL, 'CNAME'), 'w').write(DOMAIN + '\n')
     # Suchmaschinen: alles erlaubt, Sitemap mit beiden Sprachen
     open(os.path.join(ZIEL, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')

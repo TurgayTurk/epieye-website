@@ -288,3 +288,48 @@ details[open] summary::after{transform:rotate(180deg)}
 .install-hinweis{margin-top:14px;border:1px solid rgba(95,224,214,.35);background:rgba(95,224,214,.06);border-radius:12px;padding:14px 16px}
 .install-hinweis b{color:var(--cyan);font-size:14px}
 .install-hinweis p{margin:4px 0 0;color:var(--leise);font-size:14px}
+
+/* ---------- Meine Daten ---------- */
+.daten-seite{padding:110px 0 80px}
+.daten-seite h1{font-size:clamp(30px,5vw,46px);margin:6px 0 10px}
+.privat{color:var(--cyan);font:13px var(--t-mono);margin:0 0 18px}
+.ablage{display:block;cursor:pointer;padding:34px 22px}
+.ablage.drueber{border-color:var(--cyan);box-shadow:0 0 30px rgba(95,224,214,.25)}
+.meldung{font:13px var(--t-mono);color:var(--leise);min-height:1.4em;margin:14px 0}
+.meldung.fehler{color:var(--warn)}
+.d-abschnitt{margin-top:42px}
+.d-abschnitt h2{font-size:24px;margin:0 0 6px}
+.d-abschnitt h4{margin:22px 0 8px;font-size:15px;color:var(--leise);font-weight:600}
+.d-hinweis{color:var(--leise);font-size:14px;margin:0 0 12px}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.kacheln div{border:1px solid var(--linie);border-radius:12px;padding:12px 14px;background:rgba(18,14,36,.75)}
+.kacheln b{display:block;font-size:22px}
+.kacheln div:first-child b{font-size:14px}
+.kacheln span{font:12px var(--t-mono);color:var(--leise)}
+.kacheln .rot b{color:#ff5d6c}.kacheln .orange b{color:#ffb057}
+svg.balken,svg.kurve{width:100%;height:auto;display:block;background:rgba(10,8,22,.6);border:1px solid var(--linie);border-radius:12px}
+svg .achse{font:10px var(--t-mono);fill:var(--leise)}
+svg .gitter{stroke:rgba(160,123,255,.12)}
+svg rect.alarm{fill:#ff5d6c}svg rect.sturz{fill:#c86bff}svg rect.verdacht{fill:#ffb057}
+svg .band.verdacht{fill:rgba(255,176,87,.14)}svg .band.alarm{fill:rgba(255,93,108,.18)}
+svg .linie{fill:none;stroke:#5fe0d6;stroke-width:1.8}svg .linie.violett{stroke:#a07bff}
+svg .linie.zweit{stroke:rgba(95,224,214,.35);stroke-width:1}
+svg .grenze{stroke-dasharray:5 5;stroke-width:1.2}svg .grenze.warn{stroke:#ffb057}svg .grenze.cyan{stroke:#5fe0d6}svg .grenze.leise{stroke:rgba(255,255,255,.3)}
+svg .achse.warn{fill:#ffb057}svg .achse.cyan{fill:#5fe0d6}
+.legende{font:12px var(--t-mono);color:var(--leise);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.legende span{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.l-a{background:#ff5d6c}.l-s{background:#c86bff}.l-v{background:#ffb057}.l-st{background:#5fe0d6}.l-sp{background:rgba(95,224,214,.35)}
+details.ereignis{border:1px solid var(--linie);border-left:4px solid #ffb057;border-radius:10px;margin:8px 0;background:rgba(18,14,36,.6)}
+details.ereignis.alarm{border-left-color:#ff5d6c}details.ereignis.sturz{border-left-color:#c86bff}
+details.ereignis summary{cursor:pointer;padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;list-style:none}
+details.ereignis summary::-webkit-details-marker{display:none}
+details.ereignis time{font:12px var(--t-mono);color:var(--leise)}
+details.ereignis summary span{color:var(--fg);font-size:14px}
+details.ereignis summary small{font:12px var(--t-mono);color:var(--leise);margin-left:auto}
+.ereignis-inhalt{padding:0 14px 14px}
+.kurven h4{margin:10px 0 6px}
+.tabelle-wrap{overflow-x:auto}
+.d-tab td small{display:block;font:11px var(--t-mono);color:var(--leise)}
+.d-tab tr.warnzeile td{background:rgba(255,176,87,.06)}
+.d-tab tr.aus td{opacity:.5}
+.warn{color:#ffb057}
