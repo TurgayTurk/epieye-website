@@ -42,7 +42,12 @@ TEXTE = {
  'en': dict(
   lang='en', titel='EpiEye – seizure alerts for Wear OS', anderes='DE', anderes_url='de/', basis='',
   beschreibung='EpiEye is a free, open-source app for Wear OS watches that detects the rhythmic jerking of tonic-clonic seizures and falls, and alerts the people you choose with your location.',
-  nav=[('#funktionen','Features'),('#ablauf','How it works'),('#signale','Early signs'),('#kalibrierung','Calibration'),('#daten','Your data'),('#sicherheit','Safety'),('#installation','Install')],
+  c_nr='Community', c_h2='Share knowledge. Improve detection together.',
+  c_p='For people with epilepsy, relatives and EpiEye users: ask questions, report false alarms and seizures, suggest ideas. Every anonymous measurement from a real watch helps to separate everyday movement from seizures better.',
+  c_liste=['Read without an account – writing needs a free GitHub account (sign in right here).', 'Share measurements: in the phone app, Settings → About EpiEye → Export → “Anonym teilen” – without names, contacts and medications.', 'Values, studies and own measurements so far: forschung/MESSWERTE.md in the source code.'],
+  c_laden='Show discussion', c_teilen='Share measurements on GitHub', c_fehler='The discussion could not be loaded. Please try again or open it on GitHub.',
+  c_privat='Clicking loads the discussion from giscus.app and GitHub – they then see your IP address. Before that, nothing is loaded.',
+  nav=[('#funktionen','Features'),('#ablauf','How it works'),('#signale','Early signs'),('#kalibrierung','Calibration'),('#daten','Your data'),('#community','Community'),('#sicherheit','Safety'),('#installation','Install')],
   braue='Open source · Wear OS · Free',
   h1='Seizure alerts <em>on your wrist.</em>',
   lead='EpiEye watches for the rhythmic jerking of tonic-clonic seizures and for falls. If you can\'t cancel the countdown, it texts your location to the people you choose and calls them, one after another.',
@@ -119,14 +124,19 @@ TEXTE = {
        ('How do I get updates?','The phone app checks GitHub once a day and shows “New version available” with an Update button – Android then asks you to confirm, and your settings are kept. The watch cannot update itself outside Google Play: the phone app shows a short guide (adb install -r, same as the first installation). Without the phone app, follow the GitHub releases or use the free app Obtainium with the address github.com/TurgayTurk/epieye.'),
        ('Which seizures can it detect?','Seizures with strong, rhythmic arm movement on the arm that wears the watch, typically tonic-clonic seizures, plus falls. Focal seizures without strong movement and absences are usually not detected.')],
   fuss_h='EpiEye', fuss_p='Free and open-source seizure alerts for Wear OS. © 2026 Turgay Türk. Licensed under the GNU GPL v3, without any warranty.',
-  ds_h='Privacy on this website', ds_p='This website uses no cookies, no analytics and no external fonts. It is hosted on GitHub Pages; GitHub processes your IP address to deliver the pages (see GitHub\'s privacy statement).',
+  ds_h='Privacy on this website', ds_p='This website uses no cookies, no analytics and no external fonts. It is hosted on GitHub Pages; GitHub processes your IP address to deliver the pages (see GitHub\'s privacy statement). The community discussion is only loaded from giscus.app and GitHub when you click “Show discussion”.',
   kopie=dict(kopieren='Copy', kopiert='Copied ✓', markiert='Selected – press Ctrl+C'),
   quelle_h='Source', quelle_p='Code, releases and issues on <a href="%s">GitHub</a>.' % REPO,
  ),
  'de': dict(
   lang='de', titel='EpiEye – Anfallsalarm für Wear OS', anderes='EN', anderes_url='../', basis='../',
   beschreibung='EpiEye ist eine kostenlose Open-Source-App für Wear-OS-Uhren. Sie erkennt das rhythmische Zucken tonisch-klonischer Anfälle und Stürze und alarmiert die Menschen deiner Wahl mit deinem Standort.',
-  nav=[('#funktionen','Funktionen'),('#ablauf','So funktioniert\'s'),('#signale','Frühe Zeichen'),('#kalibrierung','Kalibrierung'),('#daten','Deine Daten'),('#sicherheit','Sicherheit'),('#installation','Installation')],
+  c_nr='Community', c_h2='Wissen teilen. Gemeinsam besser erkennen.',
+  c_p='Für Menschen mit Epilepsie, Angehörige und EpiEye-Nutzer: Fragen stellen, Fehlalarme und Anfälle melden, Ideen vorschlagen. Jede anonyme Messung einer echten Uhr hilft, Alltag und Anfall besser zu unterscheiden.',
+  c_liste=['Lesen ohne Konto – schreiben mit einem kostenlosen GitHub-Konto (Anmeldung direkt hier).', 'Messwerte teilen: in der Handy-App Einstellungen → Über EpiEye → Messdaten exportieren → „Anonym teilen“ – ohne Namen, Kontakte und Medikamente.', 'Bisherige Werte, Studien und eigene Messungen: forschung/MESSWERTE.md im Quellcode.'],
+  c_laden='Diskussion anzeigen', c_teilen='Messwerte auf GitHub teilen', c_fehler='Die Diskussion konnte nicht geladen werden. Bitte noch einmal versuchen oder auf GitHub öffnen.',
+  c_privat='Beim Klick wird die Diskussion von giscus.app und GitHub geladen – diese sehen dann deine IP-Adresse. Vorher wird nichts geladen.',
+  nav=[('#funktionen','Funktionen'),('#ablauf','So funktioniert\'s'),('#signale','Frühe Zeichen'),('#kalibrierung','Kalibrierung'),('#daten','Deine Daten'),('#community','Community'),('#sicherheit','Sicherheit'),('#installation','Installation')],
   braue='Open Source · Wear OS · Kostenlos',
   h1='Anfallsalarm <em>am Handgelenk.</em>',
   lead='EpiEye achtet auf das rhythmische Zucken tonisch-klonischer Anfälle und auf Stürze. Kannst du den Countdown nicht abbrechen, schickt EpiEye deinen Standort per SMS an die Menschen deiner Wahl und ruft sie nacheinander an.',
@@ -203,7 +213,7 @@ TEXTE = {
        ('Wie bekomme ich Updates?','Die Handy-App prüft einmal am Tag bei GitHub und zeigt „Neue Version verfügbar“ mit dem Knopf „Aktualisieren“ – Android fragt dann zur Bestätigung, deine Einstellungen bleiben erhalten. Die Uhr kann sich außerhalb von Google Play nicht selbst aktualisieren: Die Handy-App zeigt dafür eine kurze Anleitung (adb install -r, wie bei der ersten Installation). Ohne Handy-App: den GitHub-Releases folgen oder die kostenlose App Obtainium mit der Adresse github.com/TurgayTurk/epieye nutzen.'),
        ('Welche Anfälle erkennt EpiEye?','Anfälle mit kräftiger, rhythmischer Bewegung des Arms, an dem die Uhr sitzt – typischerweise tonisch-klonische Anfälle –, dazu Stürze. Fokale Anfälle ohne starke Bewegung und Absencen erkennt die App meist nicht.')],
   fuss_h='EpiEye', fuss_p='Freier, quelloffener Anfallsalarm für Wear OS. © 2026 Turgay Türk. Lizenz GNU GPL v3, ohne jede Gewährleistung.',
-  ds_h='Datenschutz auf dieser Website', ds_p='Diese Website verwendet keine Cookies, keine Statistik und keine externen Schriften. Sie liegt auf GitHub Pages; GitHub verarbeitet deine IP-Adresse, um die Seiten auszuliefern (siehe Datenschutzerklärung von GitHub).',
+  ds_h='Datenschutz auf dieser Website', ds_p='Diese Website verwendet keine Cookies, keine Statistik und keine externen Schriften. Sie liegt auf GitHub Pages; GitHub verarbeitet deine IP-Adresse, um die Seiten auszuliefern (siehe Datenschutzerklärung von GitHub). Die Community-Diskussion wird erst beim Klick auf „Diskussion anzeigen“ von giscus.app und GitHub geladen.',
   kopie=dict(kopieren='Kopieren', kopiert='Kopiert ✓', markiert='Markiert – Strg+C drücken'),
   quelle_h='Quellcode', quelle_p='Code, Releases und Fehlermeldungen auf <a href="%s">GitHub</a>.' % REPO,
  ),
@@ -237,8 +247,8 @@ DATEN = {
     dochAnfall='It was a seizure', unbenannt='not named yet', messKurz='strength {0} · {1} Hz · {2} s', aufprallKurz='impact {0} g', aufprall='Impact {0} g (threshold {1} g)',
     staerke='Strength (average of 5 s)', staerkeKurz='Strength', rhythmus='Rhythm', grenze='threshold', zuckGrenze='jerks from', hzAb='rhythm from',
     legStaerke='strength', legSpitzen='strongest jolt per second', keineKurve='No measurements stored for this event.',
-    bibliothek='Learning library', bibliothekHinweis='Examples the watch compares a suspicion with. Everyday movements close to a seizure (⚠) never hold an alarm back.',
-    aktivitaet='Activity', beispiele='Examples', spitzigkeit='Peakiness', anfallAehnlich='Similarity to seizure', istAnfall='seizure example',
+    bibliothek='Learning library', bibliothekHinweis='Examples the watch compares a suspicion with. Everyday movements close to a seizure (⚠) never hold an alarm back. Heart rate is only known for examples measured with a known resting heart rate (continuous measuring or during a suspicion) – recordings and re-enactments have none; pre-installed examples carry study-based or estimated values. Irregularity: how much the strongest jolt varies from second to second (re-enacted seizures 0.43–1.04, clapping/walking/brushing below 0.40); from 0.42 learning never holds an alarm back. Watch position: direction of gravity in the watch (−100…100).',
+    aktivitaet='Activity', beispiele='Examples', spitzigkeit='Peakiness', unregel='Irregularity', uhrlage='Watch position x / y / z', muster='What separates everyday movement from a seizure?', musterHinweis='For every everyday activity with at least 3 examples, and for each of the 12 values: how many examples lie outside the range of the other side (100 % = no overlap at all). The values that separate best are listed. Seizure examples are re-enactments until real seizures are reported; heart rate only counts from real measurements. Activities that hardly separate keep raising an alarm – that is intended.', mGesamt='{0} named false alarms · {1} seizure examples', mFehl='{0} false alarms', mTrennt='Separates best (activity ↔ seizure)', mErgebnis='Result', mKlar='clearly separable', mMeist='mostly separable', mKaum='hardly separable – stays an alarm', mZuWenig='too few examples (from 3)', wertNamen=['Strength', 'Peak', 'Rhythm', 'Rhythm spread', 'Steps/s', 'Orientation change', 'Position z', 'Heart rate above rest', 'Peakiness', 'Position x', 'Position y', 'Irregularity'], puls='Heart rate above rest', mitPuls='{0} with heart rate', anfallAehnlich='Similarity to seizure', istAnfall='seizure example',
     nahAnfall='{0} close to a seizure', anfall='Seizure', qF='false alarm', qK='recorded', qN='added later', qS='pre-installed',
     einstellungen='Settings', einstHinweis='Read-only view. Change settings in the app.', kontakte='Emergency contacts', medikamente='Medication',
     werte='Detection and alarm', kalibrierung='Last seizure calibration', keine='none', taeglich='daily',
@@ -266,8 +276,8 @@ DATEN = {
     dochAnfall='Doch ein Anfall', unbenannt='noch nicht benannt', messKurz='Stärke {0} · {1} Hz · {2} s', aufprallKurz='Aufprall {0} g', aufprall='Aufprall {0} g (Grenze {1} g)',
     staerke='Stärke (Ø 5 s)', staerkeKurz='Stärke', rhythmus='Rhythmus', grenze='Grenze', zuckGrenze='Zucken ab', hzAb='Rhythmus ab',
     legStaerke='Stärke', legSpitzen='stärkster Stoß je Sekunde', keineKurve='Für dieses Ereignis sind keine Messwerte gespeichert.',
-    bibliothek='Lern-Bibliothek', bibliothekHinweis='Beispiele, mit denen die Uhr einen Verdacht vergleicht. Alltagsbewegungen nah an einem Anfall (⚠) halten einen Alarm nie zurück.',
-    aktivitaet='Aktivität', beispiele='Beispiele', spitzigkeit='Spitzigkeit', anfallAehnlich='Anfall-Ähnlichkeit', istAnfall='Anfall-Beispiel',
+    bibliothek='Lern-Bibliothek', bibliothekHinweis='Beispiele, mit denen die Uhr einen Verdacht vergleicht. Alltagsbewegungen nah an einem Anfall (⚠) halten einen Alarm nie zurück. Einen Puls haben nur Beispiele, die mit bekanntem Ruhepuls gemessen wurden (dauerhafte Pulsmessung oder während eines Verdachts) – Aufnahmen und Nachstellungen haben keinen; vorinstallierte Beispiele tragen Studien- bzw. Schätzwerte. Unregelmäßigkeit: wie stark der stärkste Stoß von Sekunde zu Sekunde schwankt (nachgestellte Anfälle 0,43–1,04, Klatschen/Gehen/Putzen unter 0,40); ab 0,42 hält Lernen nie zurück. Uhrlage: Richtung der Schwerkraft in der Uhr (−100…100).',
+    aktivitaet='Aktivität', beispiele='Beispiele', spitzigkeit='Spitzigkeit', unregel='Unregelmäßigkeit', uhrlage='Uhrlage x / y / z', muster='Was trennt Alltag vom Anfall?', musterHinweis='Für jede Alltags-Aktivität mit mindestens 3 Beispielen und jeden der 12 Werte: wie viele Beispiele außerhalb des Bereichs der anderen Seite liegen (100 % = überhaupt keine Überschneidung). Gezeigt werden die Werte, die am besten trennen. Anfall-Beispiele sind Nachstellungen, bis echte Anfälle gemeldet werden; Puls zählt nur aus echten Messungen. Aktivitäten, die sich kaum trennen lassen, lösen weiter Alarm aus – das ist gewollt.', mGesamt='{0} benannte Fehlalarme · {1} Anfall-Beispiele', mFehl='{0} Fehlalarme', mTrennt='Trennt am besten (Aktivität ↔ Anfall)', mErgebnis='Ergebnis', mKlar='klar trennbar', mMeist='meist trennbar', mKaum='kaum trennbar – bleibt Alarm', mZuWenig='zu wenige Beispiele (ab 3)', wertNamen=['Stärke', 'Max', 'Rhythmus', 'Rhythmus-Streuung', 'Schritte/s', 'Lage-Streuung', 'Lage z', 'Puls über Ruhe', 'Spitzigkeit', 'Lage x', 'Lage y', 'Unregelmäßigkeit'], puls='Puls über Ruhe', mitPuls='{0} mit Puls', anfallAehnlich='Anfall-Ähnlichkeit', istAnfall='Anfall-Beispiel',
     nahAnfall='{0} nah am Anfall', anfall='Anfall', qF='Fehlalarm', qK='aufgenommen', qN='nachgetragen', qS='vorinstalliert',
     einstellungen='Einstellungen', einstHinweis='Nur zum Ansehen. Ändern geht in der App.', kontakte='Notfallkontakte', medikamente='Medikamente',
     werte='Erkennung und Alarm', kalibrierung='Letzte Anfall-Kalibrierung', keine='keine', taeglich='täglich',
@@ -426,6 +436,19 @@ def seite(t):
   </div>
 </div></section>
 
+<section id="community"><div class="wrap">
+  <div class="band reveal">
+    <div><div class="abschnitt-kopf" style="margin:0"><div class="nr">{e(t['c_nr'])}</div><h2>{e(t['c_h2'])}</h2><p>{e(t['c_p'])}</p></div>
+      <ul>{''.join(f'<li>{e(x)}</li>' for x in t['c_liste'])}</ul></div>
+    <div class="community-knoepfe">
+      <button class="knopf haupt" id="community-laden" type="button" data-fehler="{e(t['c_fehler'])}">{e(t['c_laden'])}</button>
+      <a class="knopf" href="{REPO}/discussions">{e(t['c_teilen'])}</a>
+      <p class="hinweis-kurz">🔒 {e(t['c_privat'])}</p>
+    </div>
+  </div>
+  <div id="community-giscus" class="community-giscus"></div>
+</div></section>
+
 <section id="sicherheit"><div class="wrap">
   <div class="sicher reveal">
     <div class="abschnitt-kopf"><div class="nr" style="color:var(--warn)">{e(t['s_nr'])}</div><h2>{e(t['s_h2'])}</h2></div>
@@ -454,6 +477,7 @@ def seite(t):
 </div></footer>
 <script src="{b}signal.js" defer></script>
 <script src="{b}effekte.js" defer></script>
+<script src="{b}community.js" defer></script>
 </body>
 </html>
 '''
@@ -461,7 +485,7 @@ def seite(t):
 def main():
     os.makedirs(os.path.join(ZIEL, 'de'), exist_ok=True)
     shutil.copytree(os.path.join(HIER, 'assets'), os.path.join(ZIEL, 'assets'), dirs_exist_ok=True)
-    for f in ('stil.css', 'signal.js', 'effekte.js', 'daten.js'):
+    for f in ('stil.css', 'signal.js', 'effekte.js', 'daten.js', 'community.js'):
         shutil.copy(os.path.join(HIER, f), ZIEL)
     open(os.path.join(ZIEL, 'index.html'), 'w', encoding='utf-8').write(extern_neues_fenster(seite(TEXTE['en'])))
     open(os.path.join(ZIEL, 'de', 'index.html'), 'w', encoding='utf-8').write(extern_neues_fenster(seite(TEXTE['de'])))

@@ -333,3 +333,9 @@ details.ereignis summary small{font:12px var(--t-mono);color:var(--leise);margin
 .d-tab tr.warnzeile td{background:rgba(255,176,87,.06)}
 .d-tab tr.aus td{opacity:.5}
 .warn{color:#ffb057}
+
+/* Community (giscus) */
+.community-knoepfe{display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center}
+.community-knoepfe button.knopf{cursor:pointer;font:inherit}
+.community-giscus{margin-top:24px}
+.community-giscus:empty{display:none}

@@ -91,10 +91,10 @@
   }
 
   // Lern-Abstand wie in der App (Aktivitaeten.kt)
-  const MASS = [5, 10, 1.5, 1, 1, 20, 40, 20, 0.7];
+  const MASS = [5, 10, 1.5, 1, 1, 20, 40, 20, 0.7, 40, 40, 0.25];
   function abstand(a, b) {
     let s = 0, n = 0;
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < MASS.length; i++) {
       if (a[i] == null || b[i] == null || isNaN(a[i]) || isNaN(b[i])) continue;
       const d = (a[i] - b[i]) / MASS[i]; s += d * d; n++;
     }
@@ -252,10 +252,43 @@
         }
         const q = Object.entries(quellen).map(([k, v]) => `${v} ${esc(L['q' + k] || k)}`).join(', ');
         zeilen += `<tr class="${nah ? 'warnzeile' : ''}"><td>${esc(name)}</td><td>${l.length}<small>${q}</small></td>
-          <td>${zahl(mitt(l, 0))}</td><td>${zahl(mitt(l, 2))} Hz</td><td>${zahl(mitt(l, 8))}</td>
+          <td>${zahl(mitt(l, 0))}</td><td>${zahl(mitt(l, 2))} Hz</td><td>${zahl(mitt(l, 8))}</td><td>${zahl(mitt(l, 11), 2)}</td><td>${[9, 10, 6].map(i => zahl(mitt(l, i), 0)).join(' / ')}</td><td>${(() => { const pw = mitt(l, 7); const n = l.filter(b => b.m && b.m[7] != null && !isNaN(b.m[7])).length; return pw == null ? '–' : (pw >= 0 ? '+' : '') + zahl(pw, 0) + ' bpm<small>' + esc(L.mitPuls.replace('{0}', n)) + '</small>'; })()}</td>
           <td>${aehnlich == null ? (istAlltag ? '–' : esc(L.istAnfall)) : (aehnlich + ' %' + (nah ? ` <span class="warn">⚠ ${esc(L.nahAnfall.replace('{0}', nah))}</span>` : ''))}</td></tr>`;
       }
-      html += abschnitt(L.bibliothek, `<div class="tabelle-wrap"><table class="tabelle d-tab"><thead><tr><th>${esc(L.aktivitaet)}</th><th>${esc(L.beispiele)}</th><th>${esc(L.staerkeKurz)}</th><th>${esc(L.rhythmus)}</th><th>${esc(L.spitzigkeit)}</th><th>${esc(L.anfallAehnlich)}</th></tr></thead><tbody>${zeilen}</tbody></table></div>`, L.bibliothekHinweis);
+      html += abschnitt(L.bibliothek, `<div class="tabelle-wrap"><table class="tabelle d-tab"><thead><tr><th>${esc(L.aktivitaet)}</th><th>${esc(L.beispiele)}</th><th>${esc(L.staerkeKurz)}</th><th>${esc(L.rhythmus)}</th><th>${esc(L.spitzigkeit)}</th><th>${esc(L.unregel)}</th><th>${esc(L.uhrlage)}</th><th>${esc(L.puls)}</th><th>${esc(L.anfallAehnlich)}</th></tr></thead><tbody>${zeilen}</tbody></table></div>`, L.bibliothekHinweis);
+    }
+
+    // Muster: Was trennt jede Alltags-Aktivität vom Anfall? (je Wert: wie viele Beispiele außerhalb des anderen Bereichs liegen)
+    if (d.beispiele.length) {
+      const anf = d.beispiele.filter(b => b.art === 'ANFALL' && b.m);
+      const gr = new Map();
+      for (const b of d.beispiele) if (b.art === 'ALLTAG' && b.m && b.name !== 'Unbenannt') { if (!gr.has(b.name)) gr.set(b.name, []); gr.get(b.name).push(b); }
+      const STELLEN = [1, 0, 1, 2, 1, 0, 0, 0, 1, 0, 0, 2];
+      // Puls nur aus echten Messungen (vorinstallierte Beispiele tragen Studien-/Schätzwerte)
+      const werte = (l, i) => l.filter(b => i !== 7 || b.quelle !== 'S').map(b => b.m[i]).filter(x => x != null && !isNaN(x));
+      let zeilen = '', fehlGesamt = 0;
+      for (const [name, l] of [...gr.entries()].sort((a, b) => b[1].length - a[1].length)) {
+        const fehl = l.filter(b => b.quelle === 'F').length; fehlGesamt += fehl;
+        let best = [];
+        if (l.length >= 3 && anf.length >= 3) {
+          for (let i = 0; i < 12; i++) {
+            const wa = werte(l, i), ws = werte(anf, i);
+            if (wa.length < 3 || ws.length < 3) continue;
+            const amin = Math.min(...wa), amax = Math.max(...wa), smin = Math.min(...ws), smax = Math.max(...ws);
+            const aus = wa.filter(x => x < smin || x > smax).length / wa.length;
+            const ein = ws.filter(x => x < amin || x > amax).length / ws.length;
+            best.push({ i, tr: Math.round(50 * (aus + ein)), a: [amin, amax], s: [smin, smax] });
+          }
+          best.sort((x, y) => y.tr - x.tr);
+        }
+        const top = best.filter(x => x.tr >= 50).slice(0, 3);
+        const bereich = (b, i) => zahl(b[0], STELLEN[i]) + '–' + zahl(b[1], STELLEN[i]);
+        const urteil = !best.length ? L.mZuWenig : best[0].tr >= 100 ? L.mKlar : best[0].tr >= 75 ? L.mMeist : L.mKaum;
+        zeilen += `<tr class="${best.length && best[0].tr < 75 ? 'warnzeile' : ''}"><td>${esc(name)}</td><td>${l.length}<small>${esc(L.mFehl.replace('{0}', fehl))}</small></td>
+          <td>${top.length ? top.map(x => `<div><b>${esc(L.wertNamen[x.i])}</b> ${x.tr} %<small>${esc(bereich(x.a, x.i))} ↔ ${esc(L.anfall)} ${esc(bereich(x.s, x.i))}</small></div>`).join('') : '–'}</td>
+          <td>${esc(urteil)}</td></tr>`;
+      }
+      if (zeilen) html += abschnitt(L.muster, `<p class="d-hinweis">${esc(L.mGesamt.replace('{0}', fehlGesamt).replace('{1}', anf.length))}</p><div class="tabelle-wrap"><table class="tabelle d-tab"><thead><tr><th>${esc(L.aktivitaet)}</th><th>${esc(L.beispiele)}</th><th>${esc(L.mTrennt)}</th><th>${esc(L.mErgebnis)}</th></tr></thead><tbody>${zeilen}</tbody></table></div>`, L.musterHinweis);
     }
 
     // Einstellungen

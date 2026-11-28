@@ -19,7 +19,7 @@
 <div class="fortschritt" aria-hidden="true"></div>
 <header class="kopf"><div class="wrap">
   <a class="marke" href="#top"><img src="assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
-  <nav class="nav" aria-label="Main"><a href="#funktionen">Features</a><a href="#ablauf">How it works</a><a href="#signale">Early signs</a><a href="#kalibrierung">Calibration</a><a href="#daten">Your data</a><a href="#sicherheit">Safety</a><a href="#installation">Install</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#funktionen">Features</a><a href="#ablauf">How it works</a><a href="#signale">Early signs</a><a href="#kalibrierung">Calibration</a><a href="#daten">Your data</a><a href="#community">Community</a><a href="#sicherheit">Safety</a><a href="#installation">Install</a></nav>
   <a class="sprache" href="de/" lang="de">DE</a>
 </div></header>
 
@@ -84,6 +84,19 @@
   </div>
 </div></section>
 
+<section id="community"><div class="wrap">
+  <div class="band reveal">
+    <div><div class="abschnitt-kopf" style="margin:0"><div class="nr">Community</div><h2>Share knowledge. Improve detection together.</h2><p>For people with epilepsy, relatives and EpiEye users: ask questions, report false alarms and seizures, suggest ideas. Every anonymous measurement from a real watch helps to separate everyday movement from seizures better.</p></div>
+      <ul><li>Read without an account – writing needs a free GitHub account (sign in right here).</li><li>Share measurements: in the phone app, Settings → About EpiEye → Export → “Anonym teilen” – without names, contacts and medications.</li><li>Values, studies and own measurements so far: forschung/MESSWERTE.md in the source code.</li></ul></div>
+    <div class="community-knoepfe">
+      <button class="knopf haupt" id="community-laden" type="button" data-fehler="The discussion could not be loaded. Please try again or open it on GitHub.">Show discussion</button>
+      <a class="knopf" href="https://github.com/TurgayTurk/epieye/discussions" target="_blank" rel="noopener">Share measurements on GitHub</a>
+      <p class="hinweis-kurz">🔒 Clicking loads the discussion from giscus.app and GitHub – they then see your IP address. Before that, nothing is loaded.</p>
+    </div>
+  </div>
+  <div id="community-giscus" class="community-giscus"></div>
+</div></section>
+
 <section id="sicherheit"><div class="wrap">
   <div class="sicher reveal">
     <div class="abschnitt-kopf"><div class="nr" style="color:var(--warn)">Safety</div><h2>Please read before you rely on EpiEye.</h2></div>
@@ -108,9 +121,10 @@
 
 <footer><div class="wrap">
   <div><h4>EpiEye</h4><p>Free and open-source seizure alerts for Wear OS. © 2026 Turgay Türk. Licensed under the GNU GPL v3, without any warranty.</p><p>Code, releases and issues on <a href="https://github.com/TurgayTurk/epieye" target="_blank" rel="noopener">GitHub</a>.</p></div>
-  <div><h4>Privacy on this website</h4><p>This website uses no cookies, no analytics and no external fonts. It is hosted on GitHub Pages; GitHub processes your IP address to deliver the pages (see GitHub&#x27;s privacy statement).</p></div>
+  <div><h4>Privacy on this website</h4><p>This website uses no cookies, no analytics and no external fonts. It is hosted on GitHub Pages; GitHub processes your IP address to deliver the pages (see GitHub&#x27;s privacy statement). The community discussion is only loaded from giscus.app and GitHub when you click “Show discussion”.</p></div>
 </div></footer>
 <script src="signal.js" defer></script>
 <script src="effekte.js" defer></script>
+<script src="community.js" defer></script>
 </body>
 </html>
