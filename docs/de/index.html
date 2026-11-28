@@ -32,8 +32,8 @@
     <div class="knoepfe">
       <a class="knopf haupt" href="https://github.com/TurgayTurk/epieye/releases/latest/download/epieye-watch.apk">Uhr-App <small>· APK · Beta</small></a>
       <a class="knopf haupt" href="https://github.com/TurgayTurk/epieye/releases/latest/download/epieye-phone.apk">Handy-App <small>· APK · Beta</small></a>
-      <a class="knopf" href="https://github.com/TurgayTurk/epieye">Quellcode</a>
-      <a class="knopf" href="https://github.com/TurgayTurk/epieye/releases">Alle Versionen</a>
+      <a class="knopf" href="https://github.com/TurgayTurk/epieye" target="_blank" rel="noopener">Quellcode</a>
+      <a class="knopf" href="https://github.com/TurgayTurk/epieye/releases" target="_blank" rel="noopener">Alle Versionen</a>
     </div>
     <p class="hinweis-kurz">⚠ Kein Medizinprodukt. EpiEye kann Anfälle übersehen und Fehlalarme geben. Ersetzt keine ärztliche Behandlung, keine Aufsicht und keinen Notruf.</p>
   </div>
@@ -84,7 +84,7 @@
 <section id="installation"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">Installation</div><h2>Zuerst die Uhr, das Handy ist optional.</h2><p>EpiEye ist nicht in Google Play. Du installierst es selbst aus dem GitHub-Release – einmalig, per kabellosem Debugging.</p></div>
   <div class="zwei reveal">
-    <div><ol class="install"><li>Beide APK-Dateien aus demselben <a href="https://github.com/TurgayTurk/epieye/releases">GitHub-Release</a> herunterladen.</li><li>Auf der Uhr: Einstellungen › Uhr-Info › Software › <i>Softwareversion</i> mehrmals antippen, bis die Entwickleroptionen erscheinen.</li><li><i>ADB-Debugging</i> und <i>Kabelloses Debugging</i> einschalten (Uhr und PC/Handy im selben WLAN).</li><li>Mit <code>adb install</code> vom PC installieren oder mit einer Installer-App für Wear OS am Handy.</li><li>Tiefschlaf-Ausnahme setzen: <code>adb shell dumpsys deviceidle whitelist +io.github.turgayturk.epieye</code></li><li>Handy-App installieren (optional) und EpiEye auf der Uhr öffnen.</li></ol>
+    <div><ol class="install"><li>Beide APK-Dateien aus demselben <a href="https://github.com/TurgayTurk/epieye/releases" target="_blank" rel="noopener">GitHub-Release</a> herunterladen.</li><li>Auf der Uhr: Einstellungen › Uhr-Info › Software › <i>Softwareversion</i> mehrmals antippen, bis die Entwickleroptionen erscheinen.</li><li><i>ADB-Debugging</i> und <i>Kabelloses Debugging</i> einschalten (Uhr und PC/Handy im selben WLAN).</li><li>Mit <code>adb install</code> vom PC installieren oder mit einer Installer-App für Wear OS am Handy.</li><li>Tiefschlaf-Ausnahme setzen: <code>adb shell dumpsys deviceidle whitelist +io.github.turgayturk.epieye</code></li><li>Handy-App installieren (optional) und EpiEye auf der Uhr öffnen.</li></ol>
       <div class="install-hinweis"><b>Android warnt – das ist normal</b><p>Apps außerhalb von Google Play lösen beim Installieren am Handy ein paar Hinweise aus: Zuerst erlaubst du deinem Browser, Apps zu installieren, dann bietet Play Protect an, die unbekannte App zu scannen, dann bestätigst du „Installieren“. Danach die Erlaubnis wieder ausschalten: Einstellungen › Apps › dein Browser › Unbekannte Apps installieren › aus.</p></div></div>
     <div><table class="tabelle"><tr><td>Uhr</td><td>Wear OS 3 oder neuer (Android 11+). Entwickelt und getestet auf der Samsung Galaxy Watch Ultra 2.</td></tr><tr><td>Handy (optional)</td><td>Android 11 oder neuer. Die Anruf-Erkennung braucht Android 13+.</td></tr><tr><td>Preis</td><td>Kostenlos. Keine Werbung, keine In-App-Käufe, keine Datensammlung.</td></tr><tr><td>Lizenz</td><td>GNU GPL v3 – freie Software, ohne jede Gewährleistung.</td></tr></table></div>
   </div>
@@ -97,7 +97,7 @@
 </main>
 
 <footer><div class="wrap">
-  <div><h4>EpiEye</h4><p>Freier, quelloffener Anfallsalarm für Wear OS. © 2026 Turgay Türk. Lizenz GNU GPL v3, ohne jede Gewährleistung.</p><p>Code, Releases und Fehlermeldungen auf <a href="https://github.com/TurgayTurk/epieye">GitHub</a>.</p></div>
+  <div><h4>EpiEye</h4><p>Freier, quelloffener Anfallsalarm für Wear OS. © 2026 Turgay Türk. Lizenz GNU GPL v3, ohne jede Gewährleistung.</p><p>Code, Releases und Fehlermeldungen auf <a href="https://github.com/TurgayTurk/epieye" target="_blank" rel="noopener">GitHub</a>.</p></div>
   <div><h4>Datenschutz auf dieser Website</h4><p>Diese Website verwendet keine Cookies, keine Statistik und keine externen Schriften. Sie liegt auf GitHub Pages; GitHub verarbeitet deine IP-Adresse, um die Seiten auszuliefern (siehe Datenschutzerklärung von GitHub).</p></div>
 </div></footer>
 <script src="../signal.js" defer></script>

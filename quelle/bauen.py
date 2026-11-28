@@ -7,7 +7,7 @@ Erzeugt ../docs/ : index.html (Englisch), de/index.html (Deutsch), stil.css, sig
 Texte stehen unten in TEXTE['en'] und TEXTE['de'] – beide Sprachen immer gemeinsam ändern.
 Keine Cookies, kein Tracking, keine externen Schriften (DSGVO).
 """
-import html, os, shutil
+import html, os, re, shutil
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 ZIEL = os.path.join(HIER, '..', 'docs')
@@ -177,6 +177,12 @@ TEXTE = {
 def e(s):
     return html.escape(s, quote=True)
 
+def extern_neues_fenster(h):
+    """Links zu fremden Seiten (GitHub …) in neuem Tab öffnen – Downloads (.apk) nicht, die laden direkt."""
+    return re.sub(r'<a ([^>]*?)href="(https?://[^"]+)"',
+                  lambda m: m.group(0) if m.group(2).endswith('.apk') or 'target=' in m.group(1)
+                  else f'<a {m.group(1)}href="{m.group(2)}" target="_blank" rel="noopener"', h)
+
 def seite(t):
     b = t['basis']
     nav = ''.join(f'<a href="{h}">{e(n)}</a>' for h, n in t['nav'])
@@ -306,8 +312,8 @@ def main():
     shutil.copytree(os.path.join(HIER, 'assets'), os.path.join(ZIEL, 'assets'), dirs_exist_ok=True)
     for f in ('stil.css', 'signal.js', 'effekte.js'):
         shutil.copy(os.path.join(HIER, f), ZIEL)
-    open(os.path.join(ZIEL, 'index.html'), 'w', encoding='utf-8').write(seite(TEXTE['en']))
-    open(os.path.join(ZIEL, 'de', 'index.html'), 'w', encoding='utf-8').write(seite(TEXTE['de']))
+    open(os.path.join(ZIEL, 'index.html'), 'w', encoding='utf-8').write(extern_neues_fenster(seite(TEXTE['en'])))
+    open(os.path.join(ZIEL, 'de', 'index.html'), 'w', encoding='utf-8').write(extern_neues_fenster(seite(TEXTE['de'])))
     open(os.path.join(ZIEL, 'CNAME'), 'w').write(DOMAIN + '\n')
     # Suchmaschinen: alles erlaubt, Sitemap mit beiden Sprachen
     open(os.path.join(ZIEL, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')
