@@ -81,6 +81,7 @@
   }
 
   // ---------- Hilfen ----------
+  const tn = x => (L.namen && L.namen[x]) || x;   // App-Namen (deutsch gespeichert) übersetzen
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const zahl = (x, n = 1) => (x == null || isNaN(x)) ? '–' : Number(x).toFixed(n).replace('.', L.komma);
   const datum = ms => new Date(ms).toLocaleDateString(L.locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -224,7 +225,7 @@
         if (e.sms) teile.push(L.sms.replace('{0}', e.sms));
         if (e.angenommen) teile.push(L.angenommen);
         if (e.entwarnung) teile.push(L.entwarnung);
-        if (e.benannt) teile.push(L.benannt.replace('{0}', e.benannt));
+        if (e.benannt) teile.push(L.benannt.replace('{0}', tn(e.benannt)));
         const w = e.werte || {};
         const mess = w.aufprall != null ? L.aufprallKurz.replace('{0}', zahl(w.aufprall)) :
           (w.staerke != null ? L.messKurz.replace('{0}', zahl(w.staerke)).replace('{1}', zahl(w.hz)).replace('{2}', w.sekunden || '–') : '');
@@ -238,7 +239,7 @@
     if (d.beispiele.length) {
       const anfaelle = d.beispiele.filter(b => b.art !== 'ALLTAG');
       const gruppen = new Map();
-      for (const b of d.beispiele) { const k = b.art === 'ALLTAG' ? (b.name === 'Unbenannt' ? L.unbenannt : b.name) : (b.art === 'STURZ' ? L.sturz : L.anfall); if (!gruppen.has(k)) gruppen.set(k, []); gruppen.get(k).push(b); }
+      for (const b of d.beispiele) { const k = b.art === 'ALLTAG' ? (b.name === 'Unbenannt' ? L.unbenannt : tn(b.name)) : (b.art === 'STURZ' ? L.sturz : L.anfall); if (!gruppen.has(k)) gruppen.set(k, []); gruppen.get(k).push(b); }
       let zeilen = '';
       const mitt = (l, i) => { const w = l.map(b => b.m && b.m[i]).filter(x => x != null && !isNaN(x)); return w.length ? w.reduce((a, b) => a + b, 0) / w.length : null; };
       for (const [name, l] of [...gruppen.entries()].sort((a, b) => b[1].length - a[1].length)) {
@@ -262,7 +263,7 @@
     if (d.beispiele.length) {
       const anf = d.beispiele.filter(b => b.art === 'ANFALL' && b.m);
       const gr = new Map();
-      for (const b of d.beispiele) if (b.art === 'ALLTAG' && b.m && b.name !== 'Unbenannt') { if (!gr.has(b.name)) gr.set(b.name, []); gr.get(b.name).push(b); }
+      for (const b of d.beispiele) if (b.art === 'ALLTAG' && b.m && b.name !== 'Unbenannt') { const n = tn(b.name); if (!gr.has(n)) gr.set(n, []); gr.get(n).push(b); }
       const STELLEN = [1, 0, 1, 2, 1, 0, 0, 0, 1, 0, 0, 2];
       // Puls nur aus echten Messungen (vorinstallierte Beispiele tragen Studien-/Schätzwerte)
       const werte = (l, i) => l.filter(b => i !== 7 || b.quelle !== 'S').map(b => b.m[i]).filter(x => x != null && !isNaN(x));
@@ -309,7 +310,7 @@
         [L.wSturz, einst.sturz ? L.wSturzText.replace('{0}', zahl(einst.sturzGrenze)).replace('{1}', einst.sturzFall > 0 ? L.kalibriert : L.standard) : L.aus],
         [L.wPuls, ja(einst.pulsDauerhaft)],
       ].map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('');
-      const kalib = (einst.kalibAnfall || []).map(k => `<tr><td>${esc(k.name)}</td><td>${zahl(k.mittel)} ± ${zahl(k.streuung)}</td><td>${zahl(k.hz)} ± ${zahl(k.hzStreuung)} Hz</td></tr>`).join('');
+      const kalib = (einst.kalibAnfall || []).map(k => `<tr><td>${esc(tn(k.name))}</td><td>${zahl(k.mittel)} ± ${zahl(k.streuung)}</td><td>${zahl(k.hz)} ± ${zahl(k.hzStreuung)} Hz</td></tr>`).join('');
       let s = `<h4>${esc(L.kontakte)}</h4>` + (kontakte ? `<div class="tabelle-wrap"><table class="tabelle d-tab"><tbody>${kontakte}</tbody></table></div>` : `<p>${esc(L.keine)}</p>`) +
         `<h4>${esc(L.medikamente)}</h4>` + (med ? `<div class="tabelle-wrap"><table class="tabelle d-tab"><tbody>${med}</tbody></table></div>` : `<p>${esc(L.keine)}</p>`) +
         `<h4>${esc(L.werte)}</h4><div class="tabelle-wrap"><table class="tabelle d-tab"><tbody>${werte}</tbody></table></div>`;
