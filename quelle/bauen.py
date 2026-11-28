@@ -27,6 +27,11 @@ SYM = {
     'lernen': '<path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 21h5"/>',
     'pille': '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 8.6l4.6 6.6"/>',
     'pause': '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+    'herz': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l1.5-2.5 2 5 1.5-2.5H19"/>',
+    'blitz': '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    'langsam': '<path d="M2 12c1.5-6 3-6 4.5 0s3 6 4.5 0 3.5-5 6 0 3 4 5 0"/>',
+    'kalib': '<path d="M4 20h16M7 20v-8M12 20V5M17 20v-5"/><circle cx="12" cy="5" r="1.6"/>',
+    'schild': '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
     'sprache': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>',
 }
 
@@ -37,7 +42,7 @@ TEXTE = {
  'en': dict(
   lang='en', titel='EpiEye – seizure alerts for Wear OS', anderes='DE', anderes_url='de/', basis='',
   beschreibung='EpiEye is a free, open-source app for Wear OS watches that detects the rhythmic jerking of tonic-clonic seizures and falls, and alerts the people you choose with your location.',
-  nav=[('#funktionen','Features'),('#ablauf','How it works'),('#daten','Your data'),('#sicherheit','Safety'),('#installation','Install')],
+  nav=[('#funktionen','Features'),('#ablauf','How it works'),('#signale','Early signs'),('#kalibrierung','Calibration'),('#daten','Your data'),('#sicherheit','Safety'),('#installation','Install')],
   braue='Open source · Wear OS · Free',
   h1='Seizure alerts <em>on your wrist.</em>',
   lead='EpiEye watches for the strong, rhythmic jerking of tonic-clonic seizures and for falls. If you can\'t cancel the countdown, it texts your location to the people you choose and calls them, one after another.',
@@ -47,7 +52,7 @@ TEXTE = {
   mon_nr='Live view', mon_h2='Movement, measured every second.',
   mon_p='EpiEye looks at how strong your wrist moves and how regular the rhythm is. Walking is slow and weak, brushing teeth is fast but short, a seizure is strong, rhythmic and lasts. Only when all three come together does a suspicion turn into an alarm.',
   mon_labels=dict(ruhig='CALM', verdacht='SUSPICION', alarm='ALARM · COUNTDOWN', grenze='threshold', komma='.'),
-  mon_staerke='strength', mon_rhythmus='rhythm', mon_fuss='Illustration – not real measurements. Thresholds are set per person through calibration.',
+  mon_staerke='strength', mon_rhythmus='rhythm', mon_fuss='Illustration – not real measurements. Thresholds come from a re-enacted seizure (calibration) and from learning.',
   f_nr='Features', f_h2='Built for the moments you can\'t call for help.', f_p='Everything runs on the watch. The phone app is an optional companion with better reception and a big screen for settings.',
   karten=[
    ('welle','Seizure detection','Strength, rhythm and duration, checked once per second. Separate detectors for focal motor and hyperkinetic seizures.','2–8 Hz · per seizure type'),
@@ -65,6 +70,21 @@ TEXTE = {
    ('', '5 s','Alarm and countdown','The movement lasts. The watch vibrates and sounds, a 15-second countdown starts – one tap cancels it.'),
    ('rot','20 s','Your contacts are notified','SMS with your name, location and a map link. Then calls, one contact after another – the speaker is on, so they can hear the room.'),
    ('gruen','later','“I\'m OK”','Tap “I\'m OK” and everyone who was notified gets an all-clear.'),
+  ],
+  sg_nr='Early signs', sg_h2='More than movement.',
+  sg_p='Strong, rhythmic jerking is the clearest sign of a tonic-clonic seizure, but not the only one. EpiEye also watches signals that often come early or confirm a seizure. They support the movement check – none of them can predict a seizure.',
+  sg_karten=[
+   ('herz','Heart-rate rise','In many seizures the heart rate jumps by 30 bpm or more, often within the first seconds. A clear rise confirms a suspicion, so learning never holds that alarm back. For focal seizures with impaired awareness, a sudden rise while you lie still can start an alarm on its own (optional, needs continuous measuring).','+30 bpm · confirms · optional alarm'),
+   ('blitz','Sudden onset','Seizures usually start suddenly, everyday movements build up. EpiEye records how each suspicion began – for now as information in the history, because dancing can also start suddenly.','sudden vs. gradual'),
+   ('langsam','Rhythm slows down','Real clonic jerking gets slower, with longer pauses. Dancing and clapping keep their beat. A slowing rhythm confirms the suspicion.','e.g. 4.2 → 2.9 Hz'),
+   ('pause','Stillness afterwards','After a seizure the arm often lies completely still. If a held-back suspicion is followed by 20 s of stillness, the watch asks “Are you OK?” – without an answer, the countdown starts.','20 s still → “Are you OK?”'),
+  ],
+  kb_nr='Calibration', kb_h2='Tuned to real seizures, not to shaking.',
+  kb_p='Shaking your arm on purpose is much stronger and more regular than a real seizure – thresholds based on it would miss real ones. That is why EpiEye calibrates on a re-enacted seizure: lie or sit the way seizures happen and act out the movements as others saw them, or as in a video – rather too weak than too strong.',
+  kb_karten=[
+   ('kalib','Re-enact a seizure','One step, several runs, a beep at start and end. The picture shows lying (tonic-clonic, hyperkinetic) or sitting (focal seizures) – one tap switches it. The watch position is saved as your seizure posture.','lying ↔ sitting · 3 runs'),
+   ('lernen','Everyday movements','Walking or brushing teeth no longer have to be measured each time. They come from standard values, from named false alarms and from “Record everyday movement” – dancing, cleaning … or your own name.','false alarms · own names'),
+   ('schild','Safety first','If an everyday movement looks like a seizure, EpiEye still raises the alarm – and shows in the history and on the phone which false alarms resemble a seizure.','close to a seizure → alarm'),
   ],
   d_nr='Your data', d_h2='Your data never leaves your devices.',
   d_p='EpiEye has no accounts and no server. Measurements, the history and what the app has learned stay on your watch and phone.',
@@ -106,7 +126,7 @@ TEXTE = {
  'de': dict(
   lang='de', titel='EpiEye – Anfallsalarm für Wear OS', anderes='EN', anderes_url='../', basis='../',
   beschreibung='EpiEye ist eine kostenlose Open-Source-App für Wear-OS-Uhren. Sie erkennt das rhythmische Zucken tonisch-klonischer Anfälle und Stürze und alarmiert die Menschen deiner Wahl mit deinem Standort.',
-  nav=[('#funktionen','Funktionen'),('#ablauf','So funktioniert\'s'),('#daten','Deine Daten'),('#sicherheit','Sicherheit'),('#installation','Installation')],
+  nav=[('#funktionen','Funktionen'),('#ablauf','So funktioniert\'s'),('#signale','Frühe Zeichen'),('#kalibrierung','Kalibrierung'),('#daten','Deine Daten'),('#sicherheit','Sicherheit'),('#installation','Installation')],
   braue='Open Source · Wear OS · Kostenlos',
   h1='Anfallsalarm <em>am Handgelenk.</em>',
   lead='EpiEye achtet auf das kräftige, rhythmische Zucken tonisch-klonischer Anfälle und auf Stürze. Kannst du den Countdown nicht abbrechen, schickt EpiEye deinen Standort per SMS an die Menschen deiner Wahl und ruft sie nacheinander an.',
@@ -116,7 +136,7 @@ TEXTE = {
   mon_nr='Live-Ansicht', mon_h2='Bewegung, jede Sekunde gemessen.',
   mon_p='EpiEye schaut, wie stark sich dein Handgelenk bewegt und wie gleichmäßig der Rhythmus ist. Gehen ist langsam und schwach, Zähneputzen schnell, aber kurz, ein Anfall kräftig, rhythmisch und anhaltend. Erst wenn alles zusammenkommt, wird aus einem Verdacht ein Alarm.',
   mon_labels=dict(ruhig='RUHIG', verdacht='VERDACHT', alarm='ALARM · COUNTDOWN', grenze='Grenze', komma=','),
-  mon_staerke='Stärke', mon_rhythmus='Rhythmus', mon_fuss='Illustration – keine echten Messwerte. Die Grenzen stellt jede Person per Kalibrierung selbst ein.',
+  mon_staerke='Stärke', mon_rhythmus='Rhythmus', mon_fuss='Illustration – keine echten Messwerte. Die Grenzen kommen aus einem nachgestellten Anfall (Kalibrierung) und aus dem Lernen.',
   f_nr='Funktionen', f_h2='Für die Momente, in denen du nicht selbst Hilfe rufen kannst.', f_p='Alles läuft auf der Uhr. Die Handy-App ist eine optionale Ergänzung mit besserem Empfang und großem Bildschirm für die Einstellungen.',
   karten=[
    ('welle','Anfallserkennung','Stärke, Rhythmus und Dauer, jede Sekunde geprüft. Eigene Erkenner für fokal motorische und hyperkinetische Anfälle.','2–8 Hz · je Anfallsart'),
@@ -134,6 +154,21 @@ TEXTE = {
    ('', '5 s','Alarm und Countdown','Die Bewegung hält an. Die Uhr vibriert und piept, 15 Sekunden Countdown – ein Tippen bricht ab.'),
    ('rot','20 s','Deine Kontakte werden benachrichtigt','SMS mit Name, Standort und Karten-Link. Dann Anrufe, ein Kontakt nach dem anderen – mit Lautsprecher, damit man den Raum hört.'),
    ('gruen','später','„Mir geht\'s gut“','Ein Tippen auf „Mir geht\'s gut“, und alle Benachrichtigten bekommen eine Entwarnung.'),
+  ],
+  sg_nr='Frühe Zeichen', sg_h2='Mehr als Bewegung.',
+  sg_p='Kräftiges, rhythmisches Zucken ist das deutlichste Zeichen eines tonisch-klonischen Anfalls, aber nicht das einzige. EpiEye achtet auch auf Signale, die oft früh kommen oder einen Anfall bestätigen. Sie ergänzen die Bewegungs-Prüfung – vorhersagen kann keines davon einen Anfall.',
+  sg_karten=[
+   ('herz','Puls-Anstieg','Bei vielen Anfällen steigt der Puls um 30 Schläge oder mehr, oft schon in den ersten Sekunden. Ein deutlicher Anstieg bestätigt einen Verdacht – das Lernen hält diesen Alarm dann nie zurück. Bei fokalen Anfällen mit Bewusstseinsstörung kann ein plötzlicher Anstieg in Ruhe selbst einen Alarm auslösen (optional, braucht dauerhafte Pulsmessung).','+30 bpm · bestätigt · optionaler Alarm'),
+   ('blitz','Plötzlicher Beginn','Anfälle beginnen meist plötzlich, Alltagsbewegungen steigern sich. EpiEye hält fest, wie ein Verdacht begann – vorerst als Information im Verlauf, weil auch Tanzen plötzlich beginnen kann.','plötzlich vs. langsam'),
+   ('langsam','Rhythmus wird langsamer','Echtes Zucken wird langsamer, die Pausen werden länger. Tanzen und Klatschen behalten ihren Takt. Ein langsamer werdender Rhythmus bestätigt den Verdacht.','z. B. 4,2 → 2,9 Hz'),
+   ('pause','Stille danach','Nach einem Anfall liegt der Arm oft völlig still. Folgen auf einen zurückgehaltenen Verdacht 20 s Stille, fragt die Uhr „Alles ok?“ – ohne Antwort startet der Countdown.','20 s still → „Alles ok?“'),
+  ],
+  kb_nr='Kalibrierung', kb_h2='Abgestimmt auf echte Anfälle, nicht auf Schütteln.',
+  kb_p='Absichtliches Schütteln ist viel stärker und gleichmäßiger als ein echter Anfall – Grenzwerte daraus würden echte Anfälle übersehen. Deshalb kalibriert EpiEye mit einem nachgestellten Anfall: so liegen oder sitzen, wie Anfälle passieren, und die Bewegungen nachstellen, wie andere sie gesehen haben oder wie im Video – lieber zu schwach als zu stark.',
+  kb_karten=[
+   ('kalib','Anfall nachstellen','Ein Schritt, mehrere Durchläufe, Piepton bei Start und Ende. Das Bild zeigt liegend (tonisch-klonisch, hyperkinetisch) oder sitzend (fokale Anfälle) – ein Tipp wechselt die Haltung. Die Lage der Uhr wird als deine Anfall-Haltung gespeichert.','liegend ↔ sitzend · 3 Durchläufe'),
+   ('lernen','Alltagsbewegungen','Gehen oder Zähneputzen muss nicht jedes Mal gemessen werden. Die Werte kommen aus Standardwerten, aus benannten Fehlalarmen und aus „Alltag aufnehmen“ – Tanzen, Putzen … oder ein eigener Name.','Fehlalarme · eigene Namen'),
+   ('schild','Sicherheit zuerst','Sieht eine Alltagsbewegung wie ein Anfall aus, gibt EpiEye trotzdem Alarm – und zeigt im Verlauf und am Handy, welche Fehlalarme einem Anfall ähneln.','nah am Anfall → Alarm'),
   ],
   d_nr='Deine Daten', d_h2='Deine Daten verlassen nie deine Geräte.',
   d_p='EpiEye hat keine Konten und keinen Server. Messwerte, Verlauf und das, was die App gelernt hat, bleiben auf deiner Uhr und deinem Handy.',
@@ -189,6 +224,12 @@ def seite(t):
     karten = ''.join(
         f'<article class="karte reveal"><div class="symbol">{sym(s)}</div><h3>{e(h)}</h3><p>{e(p)}</p><div class="daten">{e(d)}</div></article>'
         for s, h, p, d in t['karten'])
+    def kartenHtml(liste):
+        return ''.join(
+            f'<article class="karte reveal"><div class="symbol">{sym(s)}</div><h3>{e(h)}</h3><p>{e(p)}</p><div class="daten">{e(d)}</div></article>'
+            for s, h, p, d in liste)
+    sg_karten = kartenHtml(t['sg_karten'])
+    kb_karten = kartenHtml(t['kb_karten'])
     schritte = ''.join(
         f'<div class="schritt {k} reveal"><time>{e(z)}</time><h3>{e(h)}</h3><p>{e(p)}</p></div>' for k, z, h, p in t['schritte'])
     dliste = ''.join(f'<li>{e(x)}</li>' for x in t['d_liste'])
@@ -266,6 +307,16 @@ def seite(t):
 <section id="ablauf"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">{e(t['a_nr'])}</div><h2>{e(t['a_h2'])}</h2><p>{e(t['a_p'])}</p></div>
   <div class="ablauf">{schritte}</div>
+</div></section>
+
+<section id="signale"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(t['sg_nr'])}</div><h2>{e(t['sg_h2'])}</h2><p>{e(t['sg_p'])}</p></div>
+  <div class="raster">{sg_karten}</div>
+</div></section>
+
+<section id="kalibrierung"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">{e(t['kb_nr'])}</div><h2>{e(t['kb_h2'])}</h2><p>{e(t['kb_p'])}</p></div>
+  <div class="raster">{kb_karten}</div>
 </div></section>
 
 <section id="daten"><div class="wrap">

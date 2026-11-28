@@ -19,7 +19,7 @@
 <div class="fortschritt" aria-hidden="true"></div>
 <header class="kopf"><div class="wrap">
   <a class="marke" href="#top"><img src="assets/icon-192.png" alt=""><span>Epi<b>Eye</b></span></a>
-  <nav class="nav" aria-label="Main"><a href="#funktionen">Features</a><a href="#ablauf">How it works</a><a href="#daten">Your data</a><a href="#sicherheit">Safety</a><a href="#installation">Install</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#funktionen">Features</a><a href="#ablauf">How it works</a><a href="#signale">Early signs</a><a href="#kalibrierung">Calibration</a><a href="#daten">Your data</a><a href="#sicherheit">Safety</a><a href="#installation">Install</a></nav>
   <a class="sprache" href="de/" lang="de">DE</a>
 </div></header>
 
@@ -52,8 +52,8 @@
       <span class="zustand"><i></i><span>CALM</span></span>
       <span class="werte"><span>strength <b data-w="staerke">1.5</b></span><span>rhythm <b data-w="hz">–</b> Hz</span></span>
     </div>
-    <canvas id="signal" role="img" aria-label="Illustration – not real measurements. Thresholds are set per person through calibration."></canvas>
-    <div class="monitor-fuss">Illustration – not real measurements. Thresholds are set per person through calibration.</div>
+    <canvas id="signal" role="img" aria-label="Illustration – not real measurements. Thresholds come from a re-enacted seizure (calibration) and from learning."></canvas>
+    <div class="monitor-fuss">Illustration – not real measurements. Thresholds come from a re-enacted seizure (calibration) and from learning.</div>
   </div>
 </div></section>
 
@@ -65,6 +65,16 @@
 <section id="ablauf"><div class="wrap">
   <div class="abschnitt-kopf reveal"><div class="nr">How it works</div><h2>From the first jerk to the first call.</h2><p>A typical alarm with the default settings.</p></div>
   <div class="ablauf"><div class="schritt  reveal"><time>0 s</time><h3>Suspicion</h3><p>Strong, rhythmic movement above your personal threshold. The screen turns on.</p></div><div class="schritt  reveal"><time>5 s</time><h3>Alarm and countdown</h3><p>The movement lasts. The watch vibrates and sounds, a 15-second countdown starts – one tap cancels it.</p></div><div class="schritt rot reveal"><time>20 s</time><h3>Your contacts are notified</h3><p>SMS with your name, location and a map link. Then calls, one contact after another – the speaker is on, so they can hear the room.</p></div><div class="schritt gruen reveal"><time>later</time><h3>“I&#x27;m OK”</h3><p>Tap “I&#x27;m OK” and everyone who was notified gets an all-clear.</p></div></div>
+</div></section>
+
+<section id="signale"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">Early signs</div><h2>More than movement.</h2><p>Strong, rhythmic jerking is the clearest sign of a tonic-clonic seizure, but not the only one. EpiEye also watches signals that often come early or confirm a seizure. They support the movement check – none of them can predict a seizure.</p></div>
+  <div class="raster"><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l1.5-2.5 2 5 1.5-2.5H19"/></svg></div><h3>Heart-rate rise</h3><p>In many seizures the heart rate jumps by 30 bpm or more, often within the first seconds. A clear rise confirms a suspicion, so learning never holds that alarm back. For focal seizures with impaired awareness, a sudden rise while you lie still can start an alarm on its own (optional, needs continuous measuring).</p><div class="daten">+30 bpm · confirms · optional alarm</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Sudden onset</h3><p>Seizures usually start suddenly, everyday movements build up. EpiEye records how each suspicion began – for now as information in the history, because dancing can also start suddenly.</p><div class="daten">sudden vs. gradual</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1.5-6 3-6 4.5 0s3 6 4.5 0 3.5-5 6 0 3 4 5 0"/></svg></div><h3>Rhythm slows down</h3><p>Real clonic jerking gets slower, with longer pauses. Dancing and clapping keep their beat. A slowing rhythm confirms the suspicion.</p><div class="daten">e.g. 4.2 → 2.9 Hz</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg></div><h3>Stillness afterwards</h3><p>After a seizure the arm often lies completely still. If a held-back suspicion is followed by 20 s of stillness, the watch asks “Are you OK?” – without an answer, the countdown starts.</p><div class="daten">20 s still → “Are you OK?”</div></article></div>
+</div></section>
+
+<section id="kalibrierung"><div class="wrap">
+  <div class="abschnitt-kopf reveal"><div class="nr">Calibration</div><h2>Tuned to real seizures, not to shaking.</h2><p>Shaking your arm on purpose is much stronger and more regular than a real seizure – thresholds based on it would miss real ones. That is why EpiEye calibrates on a re-enacted seizure: lie or sit the way seizures happen and act out the movements as others saw them, or as in a video – rather too weak than too strong.</p></div>
+  <div class="raster"><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-8M12 20V5M17 20v-5"/><circle cx="12" cy="5" r="1.6"/></svg></div><h3>Re-enact a seizure</h3><p>One step, several runs, a beep at start and end. The picture shows lying (tonic-clonic, hyperkinetic) or sitting (focal seizures) – one tap switches it. The watch position is saved as your seizure posture.</p><div class="daten">lying ↔ sitting · 3 runs</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3z"/><path d="M9.5 21h5"/></svg></div><h3>Everyday movements</h3><p>Walking or brushing teeth no longer have to be measured each time. They come from standard values, from named false alarms and from “Record everyday movement” – dancing, cleaning … or your own name.</p><div class="daten">false alarms · own names</div></article><article class="karte reveal"><div class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Safety first</h3><p>If an everyday movement looks like a seizure, EpiEye still raises the alarm – and shows in the history and on the phone which false alarms resemble a seizure.</p><div class="daten">close to a seizure → alarm</div></article></div>
 </div></section>
 
 <section id="daten"><div class="wrap">
