@@ -361,3 +361,17 @@ main:not(.seite-start) > section:first-child{padding-top:120px}
   .nav a{white-space:nowrap;font-size:13px}
   main:not(.seite-start) > section:first-child{padding-top:72px}
 }
+
+/* Meine Daten: Reiter statt langer Seite */
+.d-tabs{display:flex;gap:6px;margin:28px 0 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(160,123,255,.2)}
+.d-tabs::-webkit-scrollbar{display:none}
+.d-tabs button{font:inherit;font-size:15px;color:var(--leise);background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.d-tabs button:hover{color:var(--fg)}
+.d-tabs button.aktiv{color:var(--fg);border-bottom-color:var(--violett);font-weight:600}
+.d-tabs{scroll-margin-top:110px}
+.d-tabs ~ .d-abschnitt{margin-top:22px;padding:0}
+.ablage.klein{padding:12px 18px}
+.ablage.klein .ablage2{display:none}
+/* Zwischenüberschriften (Kontakte, Medikamente, Erkennung und Alarm …) deutlich abheben */
+.d-abschnitt h4{font-size:17px;font-weight:700;color:var(--fg);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(160,123,255,.3)}
+.d-abschnitt h4:first-of-type{margin-top:16px}

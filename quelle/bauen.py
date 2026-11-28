@@ -44,7 +44,7 @@ TEXTE = {
   beschreibung='EpiEye is a free, open-source app for Wear OS watches that detects the rhythmic jerking of tonic-clonic seizures and falls, and alerts the people you choose with your location.',
   c_nr='Community', c_h2='Share knowledge. Improve detection together.',
   c_p='For people with epilepsy, relatives and EpiEye users: ask questions, report false alarms and seizures, suggest ideas. Every anonymous measurement from a real watch helps to separate everyday movement from seizures better.',
-  c_liste=['Read without an account – writing needs a free GitHub account (sign in right here).', 'Share measurements: in the phone app, Settings → About EpiEye → Export → “Anonym teilen” – without names, contacts and medications.', 'Values, studies and own measurements so far: forschung/MESSWERTE.md in the source code.'],
+  c_liste=['Read without an account – writing needs a free GitHub account (sign in right here).', 'Share measurements: in the phone app, Settings → About EpiEye → Export → “Anonym teilen” – without names, contacts and medications.'],
   c_laden='Show discussion', c_teilen='Share measurements on GitHub', c_fehler='The discussion could not be loaded. Please try again or open it on GitHub.',
   c_privat='Clicking loads the discussion from giscus.app and GitHub – they then see your IP address. Before that, nothing is loaded.',
   braue='Open source · Wear OS · Free',
@@ -78,7 +78,7 @@ TEXTE = {
   sg_nr='Early signs', sg_h2='More than movement.',
   sg_p='Strong, rhythmic jerking is the clearest sign of a tonic-clonic seizure, but not the only one. EpiEye also watches signals that often come early or confirm a seizure. They support the movement check – none of them can predict a seizure.',
   sg_karten=[
-   ('herz','Heart-rate rise','In many seizures the heart rate jumps by 30 bpm or more, often within the first seconds. A clear rise confirms a suspicion, so learning never holds that alarm back. For focal seizures with impaired awareness, a sudden rise while you lie still can start an alarm on its own (optional, needs continuous measuring).','+30 bpm · confirms · optional alarm'),
+   ('herz','Heart-rate rise','In many seizures the heart rate rises clearly – studies count more than 20 % above rest or over 100 bpm as ictal tachycardia. A clear rise confirms a suspicion, so learning never holds that alarm back. For focal seizures with impaired awareness, a sudden rise while you lie still can start an alarm on its own (optional, needs continuous measuring).','+20 % · confirms · optional alarm'),
    ('blitz','Sudden onset','Seizures usually start suddenly, everyday movements build up. EpiEye records how each suspicion began – for now as information in the history, because dancing can also start suddenly.','sudden vs. gradual'),
    ('langsam','Rhythm slows down','Real clonic jerking gets slower, with longer pauses. Dancing and clapping keep their beat. A slowing rhythm confirms the suspicion.','e.g. 4.2 → 2.9 Hz'),
    ('pause','Stillness afterwards','After a seizure the arm often lies completely still. If a held-back suspicion is followed by 20 s of stillness, the watch asks “Are you OK?” – without an answer, the countdown starts.','20 s still → “Are you OK?”'),
@@ -116,10 +116,7 @@ TEXTE = {
          ('Price','Free. No ads, no in-app purchases, no data collection.'),
          ('License','GNU GPL v3 – free software, without any warranty.')],
   faq_nr='FAQ', faq_h2='Questions',
-  faq=[('Is EpiEye a medical device?','No. It is a private open-source project without certification or clinical testing. Certified seizure detection products exist – ask your neurologist which one suits you.'),
-       ('What does it cost?','Nothing. EpiEye is free software under the GNU GPL v3 and is published only on GitHub.'),
-       ('Which watches are supported?','Wear OS 3 or newer. It is developed and tested on a Samsung Galaxy Watch Ultra 2; other Wear OS watches should work but are untested.'),
-       ('Where are my data stored?','Only on your watch and phone. During an alarm, your name and location are sent by SMS to your emergency contacts – nothing else leaves your devices. The phone app also asks GitHub once a day whether there is a new version (no personal data, can be switched off).'),
+  faq=[('Where are my data stored?','Only on your watch and phone. During an alarm, your name and location are sent by SMS to your emergency contacts – nothing else leaves your devices. The phone app also asks GitHub once a day whether there is a new version (no personal data, can be switched off).'),
        ('How do I get updates?','The phone app checks GitHub once a day and shows “New version available” with an Update button – Android then asks you to confirm, and your settings are kept. The watch cannot update itself outside Google Play: the phone app shows a short guide (adb install -r, same as the first installation). Without the phone app, follow the GitHub releases or use the free app Obtainium with the address github.com/TurgayTurk/epieye.'),
        ('Which seizures can it detect?','Seizures with strong, rhythmic arm movement on the arm that wears the watch, typically tonic-clonic seizures, plus falls. Focal seizures without strong movement and absences are usually not detected.')],
   fuss_h='EpiEye', fuss_p='Free and open-source seizure alerts for Wear OS. © 2026 Turgay Türk. Licensed under the GNU GPL v3, without any warranty.',
@@ -132,7 +129,7 @@ TEXTE = {
   beschreibung='EpiEye ist eine kostenlose Open-Source-App für Wear-OS-Uhren. Sie erkennt das rhythmische Zucken tonisch-klonischer Anfälle und Stürze und alarmiert die Menschen deiner Wahl mit deinem Standort.',
   c_nr='Community', c_h2='Wissen teilen. Gemeinsam besser erkennen.',
   c_p='Für Menschen mit Epilepsie, Angehörige und EpiEye-Nutzer: Fragen stellen, Fehlalarme und Anfälle melden, Ideen vorschlagen. Jede anonyme Messung einer echten Uhr hilft, Alltag und Anfall besser zu unterscheiden.',
-  c_liste=['Lesen ohne Konto – schreiben mit einem kostenlosen GitHub-Konto (Anmeldung direkt hier).', 'Messwerte teilen: in der Handy-App Einstellungen → Über EpiEye → Messdaten exportieren → „Anonym teilen“ – ohne Namen, Kontakte und Medikamente.', 'Bisherige Werte, Studien und eigene Messungen: forschung/MESSWERTE.md im Quellcode.'],
+  c_liste=['Lesen ohne Konto – schreiben mit einem kostenlosen GitHub-Konto (Anmeldung direkt hier).', 'Messwerte teilen: in der Handy-App Einstellungen → Über EpiEye → Messdaten exportieren → „Anonym teilen“ – ohne Namen, Kontakte und Medikamente.'],
   c_laden='Diskussion anzeigen', c_teilen='Messwerte auf GitHub teilen', c_fehler='Die Diskussion konnte nicht geladen werden. Bitte noch einmal versuchen oder auf GitHub öffnen.',
   c_privat='Beim Klick wird die Diskussion von giscus.app und GitHub geladen – diese sehen dann deine IP-Adresse. Vorher wird nichts geladen.',
   braue='Open Source · Wear OS · Kostenlos',
@@ -166,7 +163,7 @@ TEXTE = {
   sg_nr='Frühe Zeichen', sg_h2='Mehr als Bewegung.',
   sg_p='Kräftiges, rhythmisches Zucken ist das deutlichste Zeichen eines tonisch-klonischen Anfalls, aber nicht das einzige. EpiEye achtet auch auf Signale, die oft früh kommen oder einen Anfall bestätigen. Sie ergänzen die Bewegungs-Prüfung – vorhersagen kann keines davon einen Anfall.',
   sg_karten=[
-   ('herz','Puls-Anstieg','Bei vielen Anfällen steigt der Puls um 30 Schläge oder mehr, oft schon in den ersten Sekunden. Ein deutlicher Anstieg bestätigt einen Verdacht – das Lernen hält diesen Alarm dann nie zurück. Bei fokalen Anfällen mit Bewusstseinsstörung kann ein plötzlicher Anstieg in Ruhe selbst einen Alarm auslösen (optional, braucht dauerhafte Pulsmessung).','+30 bpm · bestätigt · optionaler Alarm'),
+   ('herz','Puls-Anstieg','Bei vielen Anfällen steigt der Puls deutlich – Studien werten mehr als 20 % über Ruhe oder über 100 bpm als Anfall-Tachykardie. Ein deutlicher Anstieg bestätigt einen Verdacht – das Lernen hält diesen Alarm dann nie zurück. Bei fokalen Anfällen mit Bewusstseinsstörung kann ein plötzlicher Anstieg in Ruhe selbst einen Alarm auslösen (optional, braucht dauerhafte Pulsmessung).','+20 % · bestätigt · optionaler Alarm'),
    ('blitz','Plötzlicher Beginn','Anfälle beginnen meist plötzlich, Alltagsbewegungen steigern sich. EpiEye hält fest, wie ein Verdacht begann – vorerst als Information im Verlauf, weil auch Tanzen plötzlich beginnen kann.','plötzlich vs. langsam'),
    ('langsam','Rhythmus wird langsamer','Echtes Zucken wird langsamer, die Pausen werden länger. Tanzen und Klatschen behalten ihren Takt. Ein langsamer werdender Rhythmus bestätigt den Verdacht.','z. B. 4,2 → 2,9 Hz'),
    ('pause','Stille danach','Nach einem Anfall liegt der Arm oft völlig still. Folgen auf einen zurückgehaltenen Verdacht 20 s Stille, fragt die Uhr „Alles ok?“ – ohne Antwort startet der Countdown.','20 s still → „Alles ok?“'),
@@ -204,10 +201,7 @@ TEXTE = {
          ('Preis','Kostenlos. Keine Werbung, keine In-App-Käufe, keine Datensammlung.'),
          ('Lizenz','GNU GPL v3 – freie Software, ohne jede Gewährleistung.')],
   faq_nr='FAQ', faq_h2='Fragen',
-  faq=[('Ist EpiEye ein Medizinprodukt?','Nein. Es ist ein privates Open-Source-Projekt ohne Zertifizierung und ohne klinische Prüfung. Es gibt zertifizierte Produkte zur Anfallserkennung – frag deine Neurologin oder deinen Neurologen, welches zu dir passt.'),
-       ('Was kostet EpiEye?','Nichts. EpiEye ist freie Software unter der GNU GPL v3 und wird nur auf GitHub veröffentlicht.'),
-       ('Welche Uhren werden unterstützt?','Wear OS 3 oder neuer. Entwickelt und getestet auf der Samsung Galaxy Watch Ultra 2; andere Wear-OS-Uhren sollten funktionieren, sind aber ungetestet.'),
-       ('Wo werden meine Daten gespeichert?','Nur auf deiner Uhr und deinem Handy. Bei einem Alarm gehen dein Name und dein Standort per SMS an deine Notfallkontakte – sonst verlässt nichts deine Geräte. Die Handy-App fragt außerdem einmal am Tag bei GitHub nach einer neuen Version (ohne persönliche Daten, abschaltbar).'),
+  faq=[('Wo werden meine Daten gespeichert?','Nur auf deiner Uhr und deinem Handy. Bei einem Alarm gehen dein Name und dein Standort per SMS an deine Notfallkontakte – sonst verlässt nichts deine Geräte. Die Handy-App fragt außerdem einmal am Tag bei GitHub nach einer neuen Version (ohne persönliche Daten, abschaltbar).'),
        ('Wie bekomme ich Updates?','Die Handy-App prüft einmal am Tag bei GitHub und zeigt „Neue Version verfügbar“ mit dem Knopf „Aktualisieren“ – Android fragt dann zur Bestätigung, deine Einstellungen bleiben erhalten. Die Uhr kann sich außerhalb von Google Play nicht selbst aktualisieren: Die Handy-App zeigt dafür eine kurze Anleitung (adb install -r, wie bei der ersten Installation). Ohne Handy-App: den GitHub-Releases folgen oder die kostenlose App Obtainium mit der Adresse github.com/TurgayTurk/epieye nutzen.'),
        ('Welche Anfälle erkennt EpiEye?','Anfälle mit kräftiger, rhythmischer Bewegung des Arms, an dem die Uhr sitzt – typischerweise tonisch-klonische Anfälle –, dazu Stürze. Fokale Anfälle ohne starke Bewegung und Absencen erkennt die App meist nicht.')],
   fuss_h='EpiEye', fuss_p='Freier, quelloffener Anfallsalarm für Wear OS. © 2026 Turgay Türk. Lizenz GNU GPL v3, ohne jede Gewährleistung.',
@@ -359,7 +353,7 @@ DATEN = {
     staerke='Strength (average of 5 s)', staerkeKurz='Strength', rhythmus='Rhythm', grenze='threshold', zuckGrenze='jerks from', hzAb='rhythm from',
     legStaerke='strength', legSpitzen='strongest jolt per second', keineKurve='No measurements stored for this event.',
     bibliothek='Learning library', bibliothekHinweis='Examples the watch compares a suspicion with. Everyday movements close to a seizure (⚠) never hold an alarm back. Heart rate is only known for examples measured with a known resting heart rate (continuous measuring or during a suspicion) – recordings and re-enactments have none; pre-installed examples carry study-based or estimated values. Irregularity: how much the strongest jolt varies from second to second (re-enacted seizures 0.43–1.04, clapping/walking/brushing below 0.40); from 0.42 learning never holds an alarm back. Watch position: direction of gravity in the watch (−100…100).',
-    aktivitaet='Activity', beispiele='Examples', spitzigkeit='Peakiness', unregel='Irregularity', uhrlage='Watch position x / y / z', muster='What separates everyday movement from a seizure?', musterHinweis='For every everyday activity with at least 3 examples, and for each of the 12 values: how many examples lie outside the range of the other side (100 % = no overlap at all). The values that separate best are listed. Seizure examples are re-enactments until real seizures are reported; heart rate only counts from real measurements. Activities that hardly separate keep raising an alarm – that is intended.', mGesamt='{0} named false alarms · {1} seizure examples', mFehl='{0} false alarms', mTrennt='Separates best (activity ↔ seizure)', mErgebnis='Result', mKlar='clearly separable', mMeist='mostly separable', mKaum='hardly separable – stays an alarm', mZuWenig='too few examples (from 3)', wertNamen=['Strength', 'Peak', 'Rhythm', 'Rhythm spread', 'Steps/s', 'Orientation change', 'Position z', 'Heart rate above rest', 'Peakiness', 'Position x', 'Position y', 'Irregularity'], puls='Heart rate above rest', mitPuls='{0} with heart rate', anfallAehnlich='Similarity to seizure', istAnfall='seizure example',
+    aktivitaet='Activity', beispiele='Examples', spitzigkeit='Peakiness', unregel='Irregularity', uhrlage='Watch position x / y / z', muster='What separates everyday movement from a seizure?', musterKurz='Separation', musterHinweis='For every everyday activity with at least 3 examples, and for each of the 12 values: how many examples lie outside the range of the other side (100 % = no overlap at all). The values that separate best are listed. Seizure examples are re-enactments until real seizures are reported; heart rate only counts from real measurements. Activities that hardly separate keep raising an alarm – that is intended.', mGesamt='{0} named false alarms · {1} seizure examples', mFehl='{0} false alarms', mTrennt='Separates best (activity ↔ seizure)', mErgebnis='Result', mKlar='clearly separable', mMeist='mostly separable', mKaum='hardly separable – stays an alarm', mZuWenig='too few examples (from 3)', wertNamen=['Strength', 'Peak', 'Rhythm', 'Rhythm spread', 'Steps/s', 'Orientation change', 'Position z', 'Heart rate above rest', 'Peakiness', 'Position x', 'Position y', 'Irregularity'], puls='Heart rate above rest', mitPuls='{0} with heart rate', anfallAehnlich='Similarity to seizure', istAnfall='seizure example',
     nahAnfall='{0} close to a seizure', anfall='Seizure', qF='false alarm', qK='recorded', qN='added later', qS='pre-installed',
     einstellungen='Settings', einstHinweis='Read-only view. Change settings in the app.', kontakte='Emergency contacts', medikamente='Medication',
     werte='Detection and alarm', kalibrierung='Last seizure calibration', keine='none', taeglich='daily',
@@ -388,7 +382,7 @@ DATEN = {
     staerke='Stärke (Ø 5 s)', staerkeKurz='Stärke', rhythmus='Rhythmus', grenze='Grenze', zuckGrenze='Zucken ab', hzAb='Rhythmus ab',
     legStaerke='Stärke', legSpitzen='stärkster Stoß je Sekunde', keineKurve='Für dieses Ereignis sind keine Messwerte gespeichert.',
     bibliothek='Lern-Bibliothek', bibliothekHinweis='Beispiele, mit denen die Uhr einen Verdacht vergleicht. Alltagsbewegungen nah an einem Anfall (⚠) halten einen Alarm nie zurück. Einen Puls haben nur Beispiele, die mit bekanntem Ruhepuls gemessen wurden (dauerhafte Pulsmessung oder während eines Verdachts) – Aufnahmen und Nachstellungen haben keinen; vorinstallierte Beispiele tragen Studien- bzw. Schätzwerte. Unregelmäßigkeit: wie stark der stärkste Stoß von Sekunde zu Sekunde schwankt (nachgestellte Anfälle 0,43–1,04, Klatschen/Gehen/Putzen unter 0,40); ab 0,42 hält Lernen nie zurück. Uhrlage: Richtung der Schwerkraft in der Uhr (−100…100).',
-    aktivitaet='Aktivität', beispiele='Beispiele', spitzigkeit='Spitzigkeit', unregel='Unregelmäßigkeit', uhrlage='Uhrlage x / y / z', muster='Was trennt Alltag vom Anfall?', musterHinweis='Für jede Alltags-Aktivität mit mindestens 3 Beispielen und jeden der 12 Werte: wie viele Beispiele außerhalb des Bereichs der anderen Seite liegen (100 % = überhaupt keine Überschneidung). Gezeigt werden die Werte, die am besten trennen. Anfall-Beispiele sind Nachstellungen, bis echte Anfälle gemeldet werden; Puls zählt nur aus echten Messungen. Aktivitäten, die sich kaum trennen lassen, lösen weiter Alarm aus – das ist gewollt.', mGesamt='{0} benannte Fehlalarme · {1} Anfall-Beispiele', mFehl='{0} Fehlalarme', mTrennt='Trennt am besten (Aktivität ↔ Anfall)', mErgebnis='Ergebnis', mKlar='klar trennbar', mMeist='meist trennbar', mKaum='kaum trennbar – bleibt Alarm', mZuWenig='zu wenige Beispiele (ab 3)', wertNamen=['Stärke', 'Max', 'Rhythmus', 'Rhythmus-Streuung', 'Schritte/s', 'Lage-Streuung', 'Lage z', 'Puls über Ruhe', 'Spitzigkeit', 'Lage x', 'Lage y', 'Unregelmäßigkeit'], puls='Puls über Ruhe', mitPuls='{0} mit Puls', anfallAehnlich='Anfall-Ähnlichkeit', istAnfall='Anfall-Beispiel',
+    aktivitaet='Aktivität', beispiele='Beispiele', spitzigkeit='Spitzigkeit', unregel='Unregelmäßigkeit', uhrlage='Uhrlage x / y / z', muster='Was trennt Alltag vom Anfall?', musterKurz='Trennung', musterHinweis='Für jede Alltags-Aktivität mit mindestens 3 Beispielen und jeden der 12 Werte: wie viele Beispiele außerhalb des Bereichs der anderen Seite liegen (100 % = überhaupt keine Überschneidung). Gezeigt werden die Werte, die am besten trennen. Anfall-Beispiele sind Nachstellungen, bis echte Anfälle gemeldet werden; Puls zählt nur aus echten Messungen. Aktivitäten, die sich kaum trennen lassen, lösen weiter Alarm aus – das ist gewollt.', mGesamt='{0} benannte Fehlalarme · {1} Anfall-Beispiele', mFehl='{0} Fehlalarme', mTrennt='Trennt am besten (Aktivität ↔ Anfall)', mErgebnis='Ergebnis', mKlar='klar trennbar', mMeist='meist trennbar', mKaum='kaum trennbar – bleibt Alarm', mZuWenig='zu wenige Beispiele (ab 3)', wertNamen=['Stärke', 'Max', 'Rhythmus', 'Rhythmus-Streuung', 'Schritte/s', 'Lage-Streuung', 'Lage z', 'Puls über Ruhe', 'Spitzigkeit', 'Lage x', 'Lage y', 'Unregelmäßigkeit'], puls='Puls über Ruhe', mitPuls='{0} mit Puls', anfallAehnlich='Anfall-Ähnlichkeit', istAnfall='Anfall-Beispiel',
     nahAnfall='{0} nah am Anfall', anfall='Anfall', qF='Fehlalarm', qK='aufgenommen', qN='nachgetragen', qS='vorinstalliert',
     einstellungen='Einstellungen', einstHinweis='Nur zum Ansehen. Ändern geht in der App.', kontakte='Notfallkontakte', medikamente='Medikamente',
     werte='Erkennung und Alarm', kalibrierung='Letzte Anfall-Kalibrierung', keine='keine', taeglich='täglich',
@@ -424,7 +418,7 @@ def seite_daten(sprache):
   <div class="abschnitt-kopf"><div class="nr">EpiEye</div><h1>{e(t['h1'])}</h1><p>{t['lead']}</p></div>
   <p class="privat">🔒 {e(t['privat'])}</p>
   <label id="ablage" class="datei ablage"><input id="datei" type="file" accept=".zip,.json,application/zip,application/json" hidden>
-    <b>{e(t['ablage'])}</b>{e(t['ablage2'])}</label>
+    <b>{e(t['ablage'])}</b><span class="ablage2">{e(t['ablage2'])}</span></label>
   <p id="meldung" class="meldung" role="status"></p>
   <div id="ausgabe"></div>
 </div></main>
@@ -564,7 +558,9 @@ def seite(t, sprache, seite_key):
     if seite_key == 'community':
         try:
             text = open(MESSWERTE, encoding='utf-8').read()
-            forschung = md_html(text.split('\n', 1)[1] if text.startswith('# ') else text)
+            kopf, _, rest = text.partition('\n## ')
+            hinweis = '\n'.join(z for z in kopf.splitlines() if z.startswith('>'))
+            forschung = md_html(hinweis + '\n\n## ' + rest)
         except OSError:
             forschung = ''
     teile['forschung'] = f'''<section id="forschung"><div class="wrap">
@@ -577,7 +573,7 @@ def seite(t, sprache, seite_key):
         funktionen=['funktionen', 'ablauf', 'signale', 'kalibrierung'],
         installation=['installation'],
         community=['community', 'forschung'],
-        sicherheit=['sicherheit', 'daten', 'faq'],
+        sicherheit=['sicherheit', 'faq'],
     )[seite_key]
     inhalt = ''.join(teile[x] for x in aufbau)
     titel, beschreibung = (t['titel'], t['beschreibung']) if seite_key == 'start' else m[seite_key]

@@ -86,8 +86,8 @@
   const datum = ms => new Date(ms).toLocaleDateString(L.locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
   const zeit = ms => new Date(ms).toLocaleTimeString(L.locale, { hour: '2-digit', minute: '2-digit' });
   const tagKey = ms => { const x = new Date(ms); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
-  function abschnitt(titel, inhalt, hinweis) {
-    return `<section class="d-abschnitt"><h2>${esc(titel)}</h2>${hinweis ? `<p class="d-hinweis">${esc(hinweis)}</p>` : ''}${inhalt}</section>`;
+  function abschnitt(titel, inhalt, hinweis, kurz) {
+    return `<section class="d-abschnitt" data-kurz="${esc(kurz || titel)}"><h2>${esc(titel)}</h2>${hinweis ? `<p class="d-hinweis">${esc(hinweis)}</p>` : ''}${inhalt}</section>`;
   }
 
   // Lern-Abstand wie in der App (Aktivitaeten.kt)
@@ -288,7 +288,7 @@
           <td>${top.length ? top.map(x => `<div><b>${esc(L.wertNamen[x.i])}</b> ${x.tr} %<small>${esc(bereich(x.a, x.i))} ↔ ${esc(L.anfall)} ${esc(bereich(x.s, x.i))}</small></div>`).join('') : '–'}</td>
           <td>${esc(urteil)}</td></tr>`;
       }
-      if (zeilen) html += abschnitt(L.muster, `<p class="d-hinweis">${esc(L.mGesamt.replace('{0}', fehlGesamt).replace('{1}', anf.length))}</p><div class="tabelle-wrap"><table class="tabelle d-tab"><thead><tr><th>${esc(L.aktivitaet)}</th><th>${esc(L.beispiele)}</th><th>${esc(L.mTrennt)}</th><th>${esc(L.mErgebnis)}</th></tr></thead><tbody>${zeilen}</tbody></table></div>`, L.musterHinweis);
+      if (zeilen) html += abschnitt(L.muster, `<p class="d-hinweis">${esc(L.mGesamt.replace('{0}', fehlGesamt).replace('{1}', anf.length))}</p><div class="tabelle-wrap"><table class="tabelle d-tab"><thead><tr><th>${esc(L.aktivitaet)}</th><th>${esc(L.beispiele)}</th><th>${esc(L.mTrennt)}</th><th>${esc(L.mErgebnis)}</th></tr></thead><tbody>${zeilen}</tbody></table></div>`, L.musterHinweis, L.musterKurz);
     }
 
     // Einstellungen
@@ -319,6 +319,30 @@
 
     if (!html) html = `<p class="meldung fehler">${esc(L.leer)}</p>`;
     ausgabe.innerHTML = html;
+    // Abschnitte als Reiter (kein langes Scrollen); zuletzt gewählter Reiter bleibt gemerkt
+    const secs = [...ausgabe.querySelectorAll('section.d-abschnitt')];
+    if (secs.length > 1) {
+      const leiste = document.createElement('div');
+      leiste.className = 'd-tabs'; leiste.setAttribute('role', 'tablist');
+      const knoepfe = secs.map((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = s.dataset.kurz;
+        b.addEventListener('click', () => wahl(i, true));
+        leiste.appendChild(b); return b;
+      });
+      ausgabe.prepend(leiste);
+      const wahl = (i, merken) => {
+        secs.forEach((s, j) => { s.hidden = j !== i; });
+        knoepfe.forEach((b, j) => { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.classList.toggle('aktiv', j === i); });
+        if (merken) { try { localStorage.setItem('epieye-daten-reiter', secs[i].dataset.kurz); } catch (_) {} }
+      };
+      let start = 0;
+      try { const g = localStorage.getItem('epieye-daten-reiter'); const k = secs.findIndex(s => s.dataset.kurz === g); if (k >= 0) start = k; } catch (_) {}
+      wahl(start, false);
+      // Ablage verkleinern, Reiter nach oben holen – Inhalt ohne Scrollen sichtbar
+      ablage.classList.add('klein');
+      if (window.innerWidth < 820) leiste.scrollIntoView({ block: 'start' });
+    }
     // Kurven erst beim Aufklappen zeichnen
     ausgabe.querySelectorAll('details.ereignis').forEach(el => el.addEventListener('toggle', () => {
       const ziel = el.querySelector('.ereignis-inhalt');
