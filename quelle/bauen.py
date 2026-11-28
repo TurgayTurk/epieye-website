@@ -617,6 +617,15 @@ def seite(t, sprache, seite_key):
 </html>
 '''
 
+def versioniert(h):
+    """Stil und Skripte mit ?v=<Prüfsumme> verlinken – nach jeder Änderung lädt der Browser die neue Fassung statt der alten aus dem Zwischenspeicher."""
+    import hashlib
+    def v(m):
+        name = m.group(3)
+        pruef = hashlib.md5(open(os.path.join(HIER, name), 'rb').read()).hexdigest()[:8]
+        return f'{m.group(1)}="{m.group(2)}{name}?v={pruef}"'
+    return re.sub(r'(href|src)="([^"]*?)(stil\.css|daten\.js|effekte\.js|signal\.js|community\.js)"', v, h)
+
 def main():
     os.makedirs(os.path.join(ZIEL, 'de'), exist_ok=True)
     shutil.copytree(os.path.join(HIER, 'assets'), os.path.join(ZIEL, 'assets'), dirs_exist_ok=True)
@@ -627,7 +636,7 @@ def main():
             pfad = os.path.join(ZIEL, ordner(sprache, k))
             os.makedirs(pfad, exist_ok=True)
             inhalt = seite_daten(sprache) if k == 'daten' else extern_neues_fenster(seite(TEXTE[sprache], sprache, k))
-            open(os.path.join(pfad, 'index.html'), 'w', encoding='utf-8').write(inhalt)
+            open(os.path.join(pfad, 'index.html'), 'w', encoding='utf-8').write(versioniert(inhalt))
     open(os.path.join(ZIEL, 'CNAME'), 'w').write(DOMAIN + '\n')
     # Suchmaschinen: alles erlaubt, Sitemap mit beiden Sprachen
     open(os.path.join(ZIEL, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n')
