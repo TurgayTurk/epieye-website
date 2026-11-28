@@ -1,5 +1,6 @@
 // Signal-Monitor: zeigt beispielhaft, wie EpiEye Bewegung bewertet (Illustration, keine echten Messwerte).
-// Phasen: Ruhe → Gehen (langsamer Rhythmus, schwach) → Zucken (stark, 4–5 Hz) → Verdacht → Alarm.
+// Phasen: Ruhe → Gehen (gleichmäßig, Schritte) → Zucken (einzelne harte Stöße, 2 → 1,4 Hz) → Verdacht → Alarm.
+// Werte wie gemessen (README): nachgestellter Anfall Ø 4–7, Zuck-Grenze 4.
 (function () {
   const c = document.getElementById('signal');
   if (!c) return;
@@ -11,14 +12,14 @@
   const wHz = box.querySelector('[data-w="hz"]');
   const L = JSON.parse(box.dataset.labels);
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const GRENZE = 10, MAXW = 34, ZYKLUS = 26; // Sekunden je Durchlauf
+  const GRENZE = 4, MAXW = 20, ZYKLUS = 26; // Sekunden je Durchlauf
 
   function phase(t) {            // t in s innerhalb des Zyklus → [Stärke-Ziel, Hz]
-    if (t < 6) return [1.5, 0];
-    if (t < 12) return [4.2, 1.8];
-    if (t < 13.5) return [4 + (t - 12) * 12, 3.0];
-    if (t < 22) return [25 + Math.sin(t) * 2, 4.7 - (t - 13.5) * 0.06];
-    return [2, 0];
+    if (t < 6) return [0.6, 0];
+    if (t < 12) return [5.5, 1.0];                       // Gehen: über der Linie, aber Schritte → ruhig
+    if (t < 13.5) return [1 + (t - 12) * 3, 2.0];
+    if (t < 22) return [6 + Math.sin(t) * 0.6, 2.0 - (t - 13.5) * 0.07];
+    return [0.4, 0];
   }
   function zustand(t) {
     if (t >= 13.5 && t < 18.5) return 'verdacht';
@@ -29,8 +30,12 @@
     const t = ((tt % ZYKLUS) + ZYKLUS) % ZYKLUS;
     const [a, hz] = phase(t);
     const rausch = (Math.sin(tt * 37.1) + Math.sin(tt * 53.7) * 0.6) * 0.6;
-    if (hz === 0) return Math.abs(a + rausch);
-    return Math.abs(a * (0.55 + 0.45 * Math.sin(2 * Math.PI * hz * tt)) + rausch);
+    if (hz === 0) return Math.abs(a + rausch * 0.5);
+    if (t >= 12 && t < 22) {                              // Anfall: einzelne harte Stöße mit Pausen
+      const p = Math.max(0, Math.sin(2 * Math.PI * hz * tt));
+      return Math.abs(a * (0.25 + 2.4 * Math.pow(p, 8)) + rausch * 0.4);
+    }
+    return Math.abs(a * (0.65 + 0.35 * Math.sin(2 * Math.PI * hz * tt)) + rausch * 0.5);
   }
 
   let breite = 0, hoehe = 0, dpr = 1;
@@ -50,7 +55,7 @@
     // Raster
     ctx.strokeStyle = 'rgba(160,123,255,0.10)'; ctx.lineWidth = 1;
     for (let i = 0; i <= 10; i++) { const x = (i / 10) * breite; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, hoehe); ctx.stroke(); }
-    for (let v = 0; v <= MAXW; v += 10) { ctx.beginPath(); ctx.moveTo(0, y(v)); ctx.lineTo(breite, y(v)); ctx.stroke(); }
+    for (let v = 0; v <= MAXW; v += 4) { ctx.beginPath(); ctx.moveTo(0, y(v)); ctx.lineTo(breite, y(v)); ctx.stroke(); }
     // Grenze
     ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,176,87,0.8)';
     ctx.beginPath(); ctx.moveTo(0, y(GRENZE)); ctx.lineTo(breite, y(GRENZE)); ctx.stroke(); ctx.setLineDash([]);
